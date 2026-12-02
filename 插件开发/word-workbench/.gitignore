@@ -1,0 +1,12 @@
+node_modules/
+output/
+dist/
+reports/
+preview/
+检查记录/
+测试包/
+.playwright-cli/
+data.json
+.env
+.env.*
+*.log

@@ -1,0 +1,35 @@
+'use strict';
+const { once } = require('./cycle-patches.cjs');
+function ui(text) {
+  text = once(text, "      root.dataset.wwScreen = s.module === 'vocabulary' ? s.screen : s.module;", `      root.dataset.wwScreen = s.module === 'vocabulary' ? s.screen : s.module;
+      root.classList.toggle('ww-secondary', s.module !== 'vocabulary');
+      root.classList.toggle('ww-materials', ['translation', 'writing'].includes(s.module));
+      root.classList.toggle('ww-practice', s.module === 'practice');
+      root.dataset.wwModule = s.module;
+      root.dataset.wwSubscreen = materialStates[s.module]?.screen || (s.module === 'practice' ? 'practice' : s.screen);`);
+  const start = text.indexOf('    function renderPractice() {'), end = text.indexOf('    function renderMaterials() {', start);
+  if (start < 0 || end < 0) throw Error('Unknown practice render boundaries');
+  let body = text.slice(start, end);
+  body = once(body, "      const canGrade = Boolean(host.canGrade && host.canGrade());", `      const hero = el('section', null, 'ww-practice-hero', root);
+      const heading = el('div', null, 'ww-practice-heading', hero);
+      el('p', '从手写，到自己的表达', 'ww-eyebrow', heading);
+      el('h2', '把手写练习接着改好', '', heading);
+      el('p', '导入照片，批改后核对原稿，再把值得留下的表达带去打磨。', 'ww-section-subtitle', heading);
+      const settings = el('div', null, 'ww-practice-settings', hero);
+      const canGrade = Boolean(host.canGrade && host.canGrade());`);
+  body = once(body, "      const actions = el('div', null, 'ww-actions ww-main-actions', root);", "      const actions = el('div', null, 'ww-actions ww-practice-primary-actions', hero);");
+  body = once(body, '      if (host.cleanPracticeImages) {', `      const maintenance = el('details', null, 'ww-practice-secondary', hero);
+      el('summary', '收件箱维护', '', maintenance);
+      el('p', '仅清理已批改照片；执行时会再次确认。照片一旦永久删除，无法恢复。', 'ww-note', maintenance);
+      const maintenanceActions = el('div', null, 'ww-actions', maintenance);
+      if (host.cleanPracticeImages) {`);
+  body = once(body, "button(actions, '清理已批改照片'", "button(maintenanceActions, '清理已批改照片'");
+  body = once(body, "      if (canGrade) el('p', '翻译、写作的照片混着放也行。', 'ww-muted ww-note', root);", "      if (canGrade) el('p', '翻译、写作的照片混着放也行。', 'ww-muted ww-note', hero);");
+  body = once(body, "const modelRow = el('label', null, 'ww-field', root);", "const modelRow = el('label', null, 'ww-field', settings);");
+  body = once(body, "      const panel = el('section', null, 'ww-compose', root);", "      const grid = el('div', null, 'ww-practice-grid', root);\n      const panel = el('section', null, 'ww-compose ww-practice-inbox', grid);");
+  body = once(body, "      const recent = el('section', null, 'ww-compose', root);", "      const recent = el('section', null, 'ww-compose ww-practice-recent', grid);");
+  body = once(body, "const row = el('div', null, 'ww-actions', list);", "const row = el('div', null, 'ww-actions ww-practice-note', list);");
+  text = text.slice(0, start) + body + text.slice(end);
+  return text;
+}
+module.exports = { ui };

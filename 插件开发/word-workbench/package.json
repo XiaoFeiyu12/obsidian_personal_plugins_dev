@@ -1,0 +1,15 @@
+{
+  "name": "word-workbench-external",
+  "version": "0.7.9",
+  "private": true,
+  "description": "Isolated development copy of the personal Word Workbench Obsidian plugin",
+  "scripts": {
+    "build": "node scripts/build-isolated.cjs",
+    "test": "node --test tests/word-delete.test.cjs tests/word-delete-ui.test.cjs tests/runtime-package.test.cjs tests/online-dictionary-host.test.cjs tests/online-dictionary.test.cjs tests/sync-materializer.test.cjs tests/sync-performance-bundle.test.cjs tests/sync-performance-oracle.test.cjs tests/sync-core.test.cjs tests/sync-adversarial.test.cjs",
+    "benchmark:review-save": "node scripts/benchmark-review-save.cjs",
+    "verify:baseline": "node scripts/verify-baseline.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

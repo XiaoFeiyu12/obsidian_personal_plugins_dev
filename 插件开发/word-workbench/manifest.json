@@ -1,0 +1,9 @@
+{
+  "id": "word-workbench",
+  "name": "Word Workbench",
+  "version": "0.5.4",
+  "minAppVersion": "1.5.7",
+  "description": "Local English workbench: vocabulary review, translation and writing materials. Test build; no network.",
+  "author": "小肥鱼 (AI-assisted local build)",
+  "isDesktopOnly": false
+}

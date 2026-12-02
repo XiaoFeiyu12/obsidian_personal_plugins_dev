@@ -1,0 +1,144 @@
+/* Vocabulary only. Append after the base stylesheet; no other module is restyled. */
+.word-workbench.ww-vocabulary {
+  --ww-radius: 12px;
+  --ww-radius-lg: 18px;
+  --ww-shadow: none;
+  --ww-sunken: var(--background-secondary-alt, var(--background-secondary, var(--background-primary)));
+  max-width: 960px;
+  padding: clamp(16px, 3vw, 32px) clamp(14px, 3vw, 32px) 40px;
+  line-height: 1.65;
+}
+.word-workbench.ww-vocabulary :is(button, input, select) { min-height: 44px; }
+.word-workbench.ww-vocabulary button { box-shadow: none; word-break: normal; }
+.word-workbench.ww-vocabulary :is(h1, h2, h3, p, button, label) { word-break: normal; overflow-wrap: break-word; }
+.word-workbench.ww-vocabulary .ww-header { gap: 16px; margin-bottom: 24px; }
+.word-workbench.ww-vocabulary .ww-brand h1 { font-size: 20px; }
+.word-workbench.ww-vocabulary .ww-brand p { font-size: 12px; letter-spacing: 0; }
+.word-workbench.ww-vocabulary .ww-modules { background: transparent; border: 0; padding: 0; gap: 4px; }
+.word-workbench.ww-vocabulary .ww-modules button { min-height: 44px; padding: 8px 12px; }
+.word-workbench.ww-vocabulary .ww-modules button.ww-primary { background: var(--ww-sunken); color: var(--ww-text); box-shadow: none; }
+.word-workbench.ww-vocabulary .ww-module-bar { margin-bottom: 18px; }
+.word-workbench.ww-vocabulary .ww-subnav button { border-color: transparent; background: transparent; padding: 8px 12px; }
+.word-workbench.ww-vocabulary .ww-subnav button.ww-primary { color: var(--ww-text); background: var(--ww-sunken); border-color: transparent; box-shadow: none; }
+.word-workbench.ww-vocabulary .ww-stats { gap: 8px 24px; padding: 0 0 20px; margin: 0 0 24px; border-bottom: 1px solid var(--ww-border); }
+.word-workbench.ww-vocabulary .ww-stats > div { min-width: 78px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; gap: 4px; }
+.word-workbench.ww-vocabulary .ww-stats strong { font-size: 21px; }
+.word-workbench.ww-vocabulary .ww-stats span { font-size: 12px; letter-spacing: 0; }
+
+/* One obvious starting point, with the optional modes folded away. */
+.word-workbench.ww-vocabulary .ww-learning-hero { padding: clamp(22px, 4vw, 38px); margin: 0 0 28px; border: 1px solid var(--ww-border); border-radius: 18px; background: var(--ww-card); }
+.word-workbench.ww-vocabulary .ww-hero-heading { margin-bottom: 24px; max-width: 56ch; }
+.word-workbench.ww-vocabulary .ww-hero-heading .ww-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .04em; margin-bottom: 10px; white-space: normal; }
+.word-workbench.ww-vocabulary .ww-hero-heading h2 { font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; line-height: 1.3; letter-spacing: -.035em; margin-bottom: 10px; }
+.word-workbench.ww-vocabulary .ww-hero-subtitle { color: var(--ww-muted); font-size: 14px; line-height: 1.75; margin: 0; }
+.word-workbench.ww-vocabulary .ww-session-settings { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 20px; align-items: end; }
+.word-workbench.ww-vocabulary .ww-session-settings label { display: flex; flex: 0 1 200px; min-width: 0; flex-direction: column; gap: 7px; color: var(--ww-muted); font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-session-settings .ww-field { margin: 0; }
+.word-workbench.ww-vocabulary .ww-session-settings .ww-field { margin: 0; }
+.word-workbench.ww-vocabulary .ww-session-settings select { width: 100%; color: var(--ww-text); background: var(--ww-bg); font-size: 14px; }
+.word-workbench.ww-vocabulary button.ww-hero-start { min-height: 48px; min-width: 200px; padding: 12px 24px; font-size: 15px; font-weight: 650; }
+.word-workbench.ww-vocabulary .ww-session-secondary { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ww-border); }
+.word-workbench.ww-vocabulary .ww-session-secondary summary { min-height: 44px; font-size: 13px; }
+.word-workbench.ww-vocabulary .ww-session-secondary .ww-actions { margin-top: 12px; }
+.word-workbench.ww-vocabulary .ww-session-secondary button { margin: 8px 6px 0 0; font-size: 13px; background: transparent; }
+.word-workbench.ww-vocabulary .ww-session-secondary button.ww-primary { color: var(--ww-text); border-color: var(--ww-border); box-shadow: none; }
+.word-workbench.ww-vocabulary .ww-list-count { margin-bottom: 12px; }
+.word-workbench.ww-vocabulary .ww-word-row { padding: 16px 4px; border-radius: 0; }
+.word-workbench.ww-vocabulary .ww-word-row:hover { border-color: transparent; border-bottom-color: var(--ww-border); }
+
+/* Keep the exit and safety information, remove the app-navigation noise. */
+.word-workbench.ww-vocabulary.ww-in-review .ww-header { display: none; }
+.word-workbench.ww-vocabulary.ww-in-review :is(.ww-sync-info, .ww-banner) { display: block; }
+.word-workbench.ww-vocabulary .ww-sync-info { font-size: 12px; margin-bottom: 16px; }
+.word-workbench.ww-vocabulary .ww-sync-info summary { min-height: 44px; }
+.word-workbench.ww-vocabulary .ww-review { max-width: 720px; margin: 16px auto 28px; padding: clamp(22px, 4vw, 36px); box-shadow: none; border-color: var(--ww-border); }
+.word-workbench.ww-vocabulary .ww-review-top { flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.word-workbench.ww-vocabulary .ww-review-top > button { margin-left: auto; min-height: 44px; }
+.word-workbench.ww-vocabulary .ww-review-top .ww-eyebrow { font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-review-top .ww-progress { min-width: 48px; }
+.word-workbench.ww-vocabulary .ww-review:not(.ww-review-finished) .ww-prompt { font-size: clamp(28px, 4.8vw, 40px); line-height: 1.4; margin-bottom: 20px !important; }
+.word-workbench.ww-vocabulary .ww-answer-form { gap: 16px; margin-top: 20px; }
+.word-workbench.ww-vocabulary .ww-answer-form input { min-height: 54px; font-size: 21px; padding: 12px 14px; background: var(--ww-bg); }
+.word-workbench.ww-vocabulary .ww-review-controls { gap: 10px; margin-top: 24px; }
+.word-workbench.ww-vocabulary .ww-review-controls > button { min-height: 46px; padding: 11px 18px; }
+.word-workbench.ww-vocabulary .ww-grades { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.word-workbench.ww-vocabulary .ww-grades button { min-height: 58px; font-size: 14px; }
+.word-workbench.ww-vocabulary .ww-result { margin: 22px 0; padding: 18px; background: var(--ww-bg); }
+.word-workbench.ww-vocabulary .ww-correct { border-left-color: var(--ww-ok); }
+.word-workbench.ww-vocabulary .ww-incorrect { border-left-color: var(--ww-warn); }
+.word-workbench.ww-vocabulary .ww-correct-word { font-size: 26px; }
+.word-workbench.ww-vocabulary .ww-result-note { color: var(--ww-muted); font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-hint-row button.ww-ghost { min-height: 44px; }
+
+/* Completion is a learning recap, not a dashboard of disconnected counters. */
+.word-workbench.ww-vocabulary .ww-review-finished { text-align: left; }
+.word-workbench.ww-vocabulary .ww-review-finished .ww-review-top { margin-bottom: 20px; }
+.word-workbench.ww-vocabulary .ww-group-title { font-size: 24px; line-height: 1.4; margin-bottom: 18px; }
+.word-workbench.ww-vocabulary .ww-group-summary { padding: 0; background: transparent; border: 0; }
+.word-workbench.ww-vocabulary .ww-completion-mark { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ww-sunken); color: var(--ww-ok); font-size: 21px; margin-bottom: 12px; }
+.word-workbench.ww-vocabulary .ww-group-lead { font-size: 15px; margin-bottom: 18px; }
+.word-workbench.ww-vocabulary .ww-completion-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; line-height: 1.3; }
+.word-workbench.ww-vocabulary .ww-completion-total strong { font-size: 44px; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.word-workbench.ww-vocabulary .ww-completion-total span { color: var(--ww-muted); font-size: 14px; }
+.word-workbench.ww-vocabulary .ww-completion-split { color: var(--ww-muted); font-size: 13px; margin: 8px 0 24px; }
+.word-workbench.ww-vocabulary .ww-recap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
+.word-workbench.ww-vocabulary .ww-recap-card { min-width: 0; padding: 18px; background: var(--ww-bg); border: 1px solid var(--ww-border); border-radius: 12px; }
+.word-workbench.ww-vocabulary .ww-recap-card h3 { font-size: 14px; margin-bottom: 12px; }
+.word-workbench.ww-vocabulary .ww-recap-value { display: block; font-size: 28px; line-height: 1.3; font-weight: 650; font-variant-numeric: tabular-nums; }
+.word-workbench.ww-vocabulary .ww-recap-label { display: block; color: var(--ww-muted); font-size: 12px; margin-top: 4px; }
+.word-workbench.ww-vocabulary .ww-recognition-breakdown { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--ww-border); color: var(--ww-muted); font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-needs-section { padding: 0 0 18px; }
+.word-workbench.ww-vocabulary .ww-needs-section h3 { margin-bottom: 10px; font-size: 14px; }
+.word-workbench.ww-vocabulary .ww-group-needs { display: flex; flex-wrap: wrap; gap: 7px; color: var(--ww-muted); font-size: 13px; }
+.word-workbench.ww-vocabulary .ww-word-pill { display: inline-block; padding: 3px 10px; background: var(--ww-sunken); border-radius: 6px; color: var(--ww-text); overflow-wrap: anywhere; }
+.word-workbench.ww-vocabulary .ww-recap-details { padding: 14px 0; border-top: 1px solid var(--ww-border); color: var(--ww-muted); font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-recap-details summary { min-height: 44px; font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-summary-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.word-workbench.ww-vocabulary .ww-summary-actions button { min-height: 46px; padding: 11px 20px; }
+
+@media (max-width: 620px) {
+  .word-workbench.ww-vocabulary { padding: 16px 14px 28px; }
+  .word-workbench.ww-vocabulary .ww-header { gap: 12px; margin-bottom: 18px; }
+  .word-workbench.ww-vocabulary .ww-modules { flex-wrap: wrap; width: auto; }
+  .word-workbench.ww-vocabulary .ww-modules button { flex: 0 1 auto; padding: 8px 11px; }
+  .word-workbench.ww-vocabulary .ww-subnav .ww-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+  .word-workbench.ww-vocabulary .ww-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; padding-bottom: 18px; }
+  .word-workbench.ww-vocabulary .ww-stats > div { min-width: 0; }
+  .word-workbench.ww-vocabulary .ww-stats strong { font-size: 19px; }
+  .word-workbench.ww-vocabulary .ww-stats span { font-size: 11px; white-space: normal; }
+  .word-workbench.ww-vocabulary .ww-learning-hero { padding: 22px 18px; margin-bottom: 24px; }
+  .word-workbench.ww-vocabulary .ww-hero-heading { margin-bottom: 22px; }
+  .word-workbench.ww-vocabulary .ww-session-settings { gap: 12px; }
+  .word-workbench.ww-vocabulary .ww-session-settings label { flex: 1 1 110px; }
+  .word-workbench.ww-vocabulary button.ww-hero-start { width: 100%; min-width: 0; }
+  .word-workbench.ww-vocabulary .ww-review { margin: 8px auto 20px; padding: 20px 16px; }
+  .word-workbench.ww-vocabulary .ww-review-top { gap: 8px; margin-bottom: 24px; }
+  .word-workbench.ww-vocabulary .ww-review-top .ww-progress-label { font-size: 11px; }
+  .word-workbench.ww-vocabulary .ww-review-top > button { padding: 8px 9px; }
+  .word-workbench.ww-vocabulary .ww-review-finished { padding: 16px; }
+  .word-workbench.ww-vocabulary .ww-review-finished .ww-review-top { margin-bottom: 12px; }
+  .word-workbench.ww-vocabulary .ww-completion-mark { width: 30px; height: 30px; font-size: 18px; margin-bottom: 8px; }
+  .word-workbench.ww-vocabulary .ww-group-title { margin-bottom: 10px; }
+  .word-workbench.ww-vocabulary .ww-group-lead { margin-bottom: 12px; }
+  .word-workbench.ww-vocabulary .ww-completion-total strong { font-size: 36px; }
+  .word-workbench.ww-vocabulary .ww-completion-split { margin: 6px 0 16px; }
+  .word-workbench.ww-vocabulary .ww-recap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+  .word-workbench.ww-vocabulary .ww-recap-card { padding: 14px 12px; }
+  .word-workbench.ww-vocabulary .ww-recap-card h3 { font-size: 13px; margin-bottom: 8px; }
+  .word-workbench.ww-vocabulary .ww-recap-value { font-size: 26px; }
+  .word-workbench.ww-vocabulary .ww-recognition-breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; padding-top: 10px; margin-top: 10px; }
+  .word-workbench.ww-vocabulary .ww-needs-section { padding-bottom: 10px; }
+  .word-workbench.ww-vocabulary .ww-recap-details { padding: 8px 0; }
+  .word-workbench.ww-vocabulary .ww-summary-actions { margin-top: 14px; }
+  .word-workbench.ww-vocabulary .ww-summary-actions { flex-direction: column; }
+  .word-workbench.ww-vocabulary .ww-summary-actions button { width: 100%; }
+  .word-workbench.ww-vocabulary .ww-review-controls:not(.ww-grades) > button { flex: 1 1 120px; }
+}
+
+@media (max-width: 359px) {
+  .word-workbench.ww-vocabulary .ww-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .word-workbench.ww-vocabulary .ww-session-settings label { flex: 1 1 100%; }
+  .word-workbench.ww-vocabulary .ww-recap-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.word-workbench.ww-vocabulary.ww-in-review > .ww-stats { display: none; }

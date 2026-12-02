@@ -1,0 +1,9 @@
+{
+  "id": "word-workbench",
+  "name": "Word Workbench",
+  "version": "0.6.6",
+  "minAppVersion": "1.5.7",
+  "description": "English workbench: semantic color hierarchy and read-only learning activity/source graph.",
+  "author": "小肥鱼 (AI-assisted local build)",
+  "isDesktopOnly": false
+}

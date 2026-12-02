@@ -1,0 +1,92 @@
+/* Focused compose only. Never hide errors, sync notices or pending writes. */
+.word-workbench.ww-compose-focus {
+  --ww-compose-accent: #286458;
+  --ww-compose-accent-text: #ffffff;
+  --ww-compose-tint: #edf5f0;
+  --ww-target-text: #754400;
+  --ww-target-bg: #fff2d9;
+  --ww-english-text: #305d96;
+  --ww-meaning-text: #735090;
+  --ww-phonetic-text: #627284;
+  max-width: 800px;
+}
+.theme-dark .word-workbench.ww-compose-focus {
+  --ww-compose-accent: #97cfb6;
+  --ww-compose-accent-text: #142a23;
+  --ww-compose-tint: #273c33;
+  --ww-target-text: #f5ce87;
+  --ww-target-bg: #493b25;
+  --ww-english-text: #aacbf8;
+  --ww-meaning-text: #d5b6ed;
+  --ww-phonetic-text: #afbdcc;
+}
+.word-workbench.ww-compose-focus .ww-brand,
+.word-workbench.ww-compose-focus .ww-module-bar,
+.word-workbench.ww-compose-focus .ww-stats,
+.word-workbench.ww-compose-focus .ww-learning-day { display: none; }
+.word-workbench.ww-compose-focus .ww-header { margin-bottom: 14px; }
+.word-workbench.ww-compose-focus .ww-modules button.ww-primary {
+  color: var(--ww-compose-accent); background: var(--ww-compose-tint);
+}
+.word-workbench .ww-free-compose {
+  padding: clamp(18px, 4vw, 30px); border: 0;
+  border-radius: 16px; background: var(--background-primary, #fff);
+  box-shadow: none;
+}
+.word-workbench .ww-free-compose > h2 { font-size: 25px; margin: 0 0 22px; color: var(--text-normal, #222); }
+.word-workbench .ww-free-compose .ww-lookup-bar { display: flex; align-items: end; gap: 10px; }
+.word-workbench .ww-free-compose .ww-lookup-bar .ww-field { flex: 1; min-width: 0; margin: 0; }
+.word-workbench .ww-free-compose .ww-lookup-trigger { flex: 0 0 auto; margin: 0; }
+.word-workbench .ww-free-compose .ww-primary {
+  background: var(--ww-compose-accent); color: var(--ww-compose-accent-text);
+  border-color: transparent; box-shadow: none; min-height: 44px;
+}
+.word-workbench .ww-free-compose :is(input, select, textarea) {
+  background: var(--background-secondary, #f6f8f6); border-color: transparent;
+  border-radius: 9px; min-height: 46px; max-width: 100%;
+}
+.word-workbench .ww-free-compose :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--ww-compose-accent); outline-offset: 2px;
+}
+.word-workbench .ww-online-dictionary {
+  margin-block: 10px 14px; padding: 0; min-width: 0;
+  background: transparent; color: var(--text-normal, #222); overflow-wrap: anywhere;
+}
+.word-workbench .ww-online-dictionary h4 { margin-block: 18px 7px; }
+.word-workbench .ww-online-dictionary .ww-online-results > h4 { font-size: 24px; color: var(--ww-english-text); }
+.word-workbench .ww-online-dictionary p { margin-block: 6px; }
+.word-workbench .ww-online-dictionary .ww-online-phonetic { display: inline-block; margin-right: 18px; font-family: var(--font-text, sans-serif); }
+.word-workbench .ww-online-dictionary select { width: 100%; min-height: 46px; }
+.word-workbench .ww-online-dictionary :is(.ww-online-privacy, .ww-online-scope, .ww-online-notice) {
+  color: var(--text-muted, #666); font-size: 12px; line-height: 1.6;
+}
+.word-workbench .ww-online-dictionary .ww-online-example {
+  margin-block: 12px; padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--ww-compose-accent);
+}
+.word-workbench .ww-online-dictionary .ww-online-error { color: var(--text-error, var(--color-orange, #8b3a16)); }
+.word-workbench .ww-online-dictionary a { color: var(--ww-compose-accent); font-size: 12px; }
+.word-workbench .ww-free-compose summary { min-height: 44px; padding-block: 10px; box-sizing: border-box; cursor: pointer; }
+.word-workbench .ww-free-compose :is(.ww-online-reference, .ww-compose-more) {
+  padding: 0; margin-block: 12px; background: transparent; border: 0;
+  border-top: 1px solid var(--background-modifier-border, #ddd); border-radius: 0;
+}
+.word-workbench .ww-free-compose .ww-compose-more > summary { color: var(--text-muted, #666); font-size: 13px; }
+.word-workbench .ww-free-compose.ww-online-chosen .ww-compose-preview.ww-phonetic { display: none; }
+.word-workbench .ww-free-compose .ww-compose-preview { color: var(--ww-meaning-text); font-size: 14px; font-weight: 600; }
+.word-workbench .ww-free-compose .ww-form-actions { margin-top: 14px; }
+.word-workbench .ww-free-compose .ww-form-actions .ww-primary { min-width: 100px; }
+/* Emphasize the learning target, not arbitrary dictionary columns. */
+.word-workbench .ww-free-compose .ww-lookup-bar input,
+.word-workbench .ww-online-dictionary .ww-online-example p:first-child { color: var(--ww-english-text); }
+.word-workbench .ww-online-dictionary select { color: var(--ww-meaning-text); font-weight: 600; }
+.word-workbench .ww-online-dictionary .ww-online-phonetic { color: var(--ww-phonetic-text); }
+.word-workbench .ww-online-dictionary .ww-online-example p:nth-child(2) { color: var(--text-muted, #666); }
+.word-workbench .ww-online-dictionary .ww-target-word {
+  color: var(--ww-target-text); background: var(--ww-target-bg);
+  border-radius: 3px; padding-inline: 2px; font-weight: 700;
+}
+@media (max-width: 360px) {
+  .word-workbench .ww-free-compose .ww-lookup-bar { flex-wrap: wrap; }
+  .word-workbench .ww-free-compose .ww-lookup-trigger { width: 100%; }
+}

@@ -1,0 +1,943 @@
+/* Word Workbench — 视图样式
+   结构：令牌 → 基础 → 顶栏 → 模块条 → 统计/提示 → 列表 → 复习 → 素材 → 表单 → 窄屏
+   颜色一律走 Obsidian 主题变量，深浅色主题自动跟随；color-mix 只用于淡色底，前一行保留兜底。 */
+
+.word-workbench {
+  --ww-accent: var(--interactive-accent, #31685c);
+  --ww-accent-ink: var(--text-on-accent, #fff);
+  --ww-bg: var(--background-primary, #f8f8f5);
+  --ww-card: var(--background-secondary, #fff);
+  --ww-sunken: var(--background-secondary-alt, #f1f1ee);
+  --ww-border: var(--background-modifier-border, #d9ddd6);
+  --ww-border-soft: var(--background-modifier-border-hover, #e7eae4);
+  --ww-text: var(--text-normal, #1f2925);
+  --ww-muted: var(--text-muted, #647069);
+  --ww-faint: var(--text-faint, #8b968f);
+  --ww-ok: var(--color-green, #2f7f59);
+  --ww-warn: var(--color-orange, #b26a35);
+  --ww-radius-sm: 8px;
+  --ww-radius: 12px;
+  --ww-radius-lg: 16px;
+  --ww-shadow: 0 1px 2px rgba(16, 26, 22, .05), 0 10px 24px -18px rgba(16, 26, 22, .45);
+  --ww-hairline: 1px solid var(--ww-border-soft);
+  color: var(--ww-text);
+  font-family: var(--font-interface, system-ui, -apple-system, 'Segoe UI', sans-serif);
+  font-size: 15px;
+  line-height: 1.6;
+  padding: clamp(12px, 2.4vw, 26px) clamp(12px, 2.4vw, 26px) 40px;
+  max-width: 1080px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.word-workbench *, .word-workbench *::before, .word-workbench *::after { box-sizing: border-box; }
+
+/* ---------- 基础排版 ---------- */
+.word-workbench h1, .word-workbench h2, .word-workbench h3, .word-workbench p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.word-workbench h1 { font-size: 21px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; }
+.word-workbench h2 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; line-height: 1.35; }
+.word-workbench h3 { font-size: 15.5px; font-weight: 640; line-height: 1.4; }
+.ww-muted { color: var(--ww-muted); }
+
+/* ---------- 按钮 ---------- */
+.word-workbench button {
+  cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 550; line-height: 1.3;
+  color: var(--ww-text); background: var(--ww-card);
+  border: 1px solid var(--ww-border); border-radius: var(--ww-radius-sm);
+  padding: 9px 14px; min-height: 40px; max-width: 100%;
+  white-space: normal; overflow-wrap: anywhere;
+  transition: background .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease;
+}
+.word-workbench button:hover:not(:disabled) { border-color: var(--ww-accent); }
+.word-workbench button:disabled { opacity: .5; }
+.word-workbench button.ww-primary {
+  background: var(--ww-accent); border-color: var(--ww-accent);
+  color: var(--ww-accent-ink); box-shadow: 0 1px 2px rgba(16, 26, 22, .18);
+}
+.word-workbench button.ww-primary:hover:not(:disabled) { filter: brightness(1.06); }
+.word-workbench button.ww-ghost {
+  background: transparent; border-color: transparent; color: var(--ww-muted);
+  padding: 5px 9px; min-height: 30px; font-size: 12.5px; font-weight: 500;
+}
+.word-workbench button.ww-ghost:hover:not(:disabled) { background: rgba(120, 130, 125, .12); color: var(--ww-text); }
+.word-workbench button.ww-chip-on { color: var(--ww-accent); border-color: var(--ww-accent); background: rgba(0, 0, 0, 0); background: color-mix(in srgb, var(--ww-accent) 10%, transparent); }
+
+.word-workbench input:focus-visible, .word-workbench textarea:focus-visible, .word-workbench select:focus-visible, .word-workbench summary:focus-visible {
+  outline: 2px solid var(--ww-accent); outline-offset: 1px;
+}
+.word-workbench button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(49, 104, 92, .25);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ww-accent) 28%, transparent);
+}
+.word-workbench button.ww-primary:focus-visible { box-shadow: 0 0 0 3px rgba(49, 104, 92, .3); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ww-accent) 34%, transparent); }
+
+/* ---------- 顶栏与模块切换 ---------- */
+.ww-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.ww-brand h1 { margin: 0; }
+.ww-brand p { margin: 1px 0 0; font-size: 11.5px; letter-spacing: .04em; color: var(--ww-faint); }
+.ww-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.ww-modules { display: flex; gap: 2px; padding: 3px; background: var(--ww-sunken); border: var(--ww-hairline); border-radius: 11px; }
+.ww-modules button {
+  min-height: 34px; padding: 6px 15px; font-size: 13.5px; font-weight: 550;
+  color: var(--ww-muted); background: transparent; border: 1px solid transparent; border-radius: 8px;
+}
+.ww-modules button:hover:not(:disabled) { color: var(--ww-text); background: rgba(120, 130, 125, .12); border-color: transparent; }
+.ww-modules button.ww-primary {
+  color: var(--ww-accent); background: var(--ww-card); border-color: transparent;
+  box-shadow: 0 1px 2px rgba(16, 26, 22, .14); filter: none;
+}
+
+/* ---------- 模块标题条 ---------- */
+.ww-module-bar { display: flex; justify-content: flex-end; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.ww-module-heading h2 { margin: 0; }
+.ww-module-heading p { margin: 2px 0 0; font-size: 12.5px; max-width: 56ch; color: var(--ww-muted); }
+.ww-subnav { margin: 0; align-items: flex-end; }
+.ww-subnav button { min-height: 34px; padding: 6px 12px; font-size: 12.5px; border-radius: var(--ww-radius-sm); background: transparent; border-color: var(--ww-border); color: var(--ww-muted); }
+.ww-subnav button:hover:not(:disabled) { color: var(--ww-text); }
+.ww-subnav button.ww-primary { color: var(--ww-accent-ink); background: var(--ww-accent); border-color: var(--ww-accent); filter: none; }
+
+/* ---------- 统计 ---------- */
+.ww-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.ww-stats > div {
+  flex: 0 0 auto; min-width: 96px; display: flex; flex-direction: column-reverse;
+  justify-content: flex-end; gap: 1px; padding: 8px 14px; min-height: 58px;
+  border: var(--ww-hairline); border-radius: 10px; background: var(--ww-card);
+}
+.ww-stats strong { font-size: 19px; font-weight: 650; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ww-stats span { font-size: 11px; color: var(--ww-muted); letter-spacing: .02em; }
+
+/* ---------- 提示条 ---------- */
+.ww-banner {
+  margin: 0 0 16px !important; padding: 9px 13px;
+  border: var(--ww-hairline); border-left: 3px solid var(--ww-accent); border-radius: 4px 10px 10px 4px;
+  background: var(--ww-card); color: var(--ww-muted); font-size: 12.5px;
+}
+.ww-error {
+  margin: 0 0 14px !important; padding: 9px 13px; border-radius: 10px;
+  background: rgba(163, 61, 49, .09); color: var(--text-error, #a33d31); font-size: 13px;
+}
+
+/* ---------- 主动作 ---------- */
+.ww-main-actions { margin: 0 0 16px; }
+
+/* ---------- 表单控件 ---------- */
+.ww-field { display: flex; flex-direction: column; gap: 5px; margin: 14px 0; min-width: 0; }
+.word-workbench > .ww-field { max-width: 520px; }
+.ww-label { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--ww-muted); }
+.word-workbench input, .word-workbench textarea, .word-workbench select {
+  display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 42px;
+  padding: 9px 12px; font: inherit; font-size: 16px; color: var(--ww-text);
+  background: var(--ww-card); border: var(--ww-hairline); border-radius: var(--ww-radius-sm);
+}
+.word-workbench input::placeholder, .word-workbench textarea::placeholder { color: var(--ww-faint); }
+.word-workbench select { white-space: normal; }
+.word-workbench textarea { min-height: 96px; resize: vertical; line-height: 1.55; }
+.ww-form-actions { margin: 18px 0 4px; }
+
+/* ---------- 词条列表 ---------- */
+.ww-list { display: block; }
+.ww-list-count { font-size: 12px; color: var(--ww-faint); margin: 0 0 4px; }
+.ww-word-row {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+  padding: 11px 12px; border: 1px solid transparent; border-bottom: var(--ww-hairline);
+  border-radius: 10px; transition: background .14s ease, border-color .14s ease;
+}
+.ww-word-row:hover { background: var(--ww-card); border-color: var(--ww-border-soft); }
+.ww-word-content { flex: 1; min-width: 0; }
+.ww-word-content h3 { margin: 0; font-size: 16.5px; font-weight: 650; letter-spacing: -.005em; }
+.ww-word-content small { font-size: 11.5px; color: var(--ww-faint); }
+.ww-phonetic { font-family: 'Segoe UI', 'Arial Unicode MS', system-ui, sans-serif; color: var(--ww-faint); font-size: 12.5px; margin: 1px 0 0; }
+.ww-senses { font-size: 14px; margin: 3px 0 4px; }
+.ww-word-content .ww-senses { margin: 2px 0 3px; }
+.ww-row-actions { gap: 0; flex: 0 0 auto; max-width: 300px; justify-content: flex-end; align-items: center; }
+.ww-list-more { display: flex; justify-content: center; margin: 14px 0 4px; }
+.ww-list-more button { font-size: 12.5px; }
+
+/* ---------- 空状态 ---------- */
+.ww-empty {
+  margin: 4px 0; padding: 24px 18px; text-align: center;
+  color: var(--ww-muted); font-size: 13px; line-height: 1.6;
+  border: 1px dashed var(--ww-border); border-radius: var(--ww-radius);
+}
+
+/* ---------- 复习 ---------- */
+.ww-review {
+  max-width: 660px; margin: 4px auto 24px; padding: clamp(16px, 2.6vw, 26px);
+  background: var(--ww-card); border: var(--ww-hairline); border-radius: var(--ww-radius-lg);
+  box-shadow: var(--ww-shadow); outline: none;
+}
+.ww-review:focus, .ww-review:focus-visible { outline: none; }
+.ww-in-review .ww-review { margin-top: clamp(4px, 3vh, 30px); }
+.ww-in-review .ww-module-bar, .ww-in-review .ww-stats, .ww-in-review .ww-sync-info, .ww-in-review .ww-banner { display: none; }
+.word-workbench.ww-in-review > .ww-about { display: none; }
+.ww-review-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ww-review-top > button { flex: 0 0 auto; }
+.ww-eyebrow { margin: 0; font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ww-muted); white-space: nowrap; }
+.ww-progress { flex: 1 1 auto; height: 4px; min-width: 40px; border-radius: 999px; background: var(--ww-sunken); overflow: hidden; }
+.ww-progress-bar { display: block; height: 100%; background: var(--ww-accent); border-radius: inherit; transition: width .2s ease; }
+.ww-progress-label { font-size: 11.5px; color: var(--ww-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ww-prompt { margin: 0 0 14px !important; font-size: clamp(23px, 3.2vw, 30px); font-weight: 650; line-height: 1.35; letter-spacing: -.015em; }
+.ww-key-hints {
+  display: inline-block; margin: 0 0 12px !important; padding: 4px 9px;
+  background: var(--ww-sunken); border-radius: 6px;
+  color: var(--ww-muted); font-size: 11.5px; font-weight: 500; letter-spacing: .01em;
+}
+.ww-review-note { font-size: 11.5px; line-height: 1.5; }
+.ww-hint-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.ww-hint-row button.ww-ghost {
+  min-height: 0; padding: 2px 0; background: transparent; border-color: transparent;
+  color: var(--ww-muted); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px;
+}
+.ww-hint-row button.ww-ghost:hover:not(:disabled) { color: var(--ww-accent); background: transparent; }
+.ww-hint { margin: 0; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 17px; font-weight: 600; letter-spacing: .16em; word-break: break-word; color: var(--ww-text); }
+.ww-answer-form { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; }
+.ww-answer-form .ww-field { width: 100%; margin: 0; }
+.ww-answer-form input { font-size: 19px; min-height: 50px; letter-spacing: .01em; }
+.ww-definition { font-size: 15px; margin: 4px 0 12px; }
+.ww-review-controls { margin: 16px 0 0; padding: 0; background: transparent; }
+.ww-grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 14px 0 0; }
+.ww-grades button { min-height: 58px; padding: 8px 6px; font-size: 12.5px; line-height: 1.35; border-radius: var(--ww-radius-sm); }
+.ww-result {
+  margin: 14px 0; padding: 13px 15px; border-radius: var(--ww-radius);
+  border: var(--ww-hairline); background: var(--ww-card);
+}
+.ww-reference { border-left: 3px solid var(--ww-accent); background: rgba(49, 104, 92, .05); }
+.ww-correct { border-left: 3px solid var(--ww-ok); background: rgba(47, 127, 89, .07); }
+.ww-incorrect { border-left: 3px solid var(--ww-warn); background: rgba(178, 106, 53, .08); }
+.ww-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 0 0 4px !important; font-size: 12.5px; font-weight: 650; }
+.ww-correct .ww-verdict { color: var(--ww-ok); }
+.ww-incorrect .ww-verdict { color: var(--ww-warn); }
+.ww-verdict-typed { font-weight: 500; color: var(--ww-muted); }
+.ww-correct-word { margin: 0 0 2px !important; font-size: 22px; font-weight: 700; letter-spacing: -.015em; }
+.ww-result p.ww-phonetic { margin: 0 0 4px; }
+.ww-result .ww-senses { margin: 4px 0; }
+.ww-result-note { margin: 6px 0 0 !important; font-size: 11.5px; color: var(--ww-faint); }
+.ww-result button.ww-ghost { border: 1px solid var(--ww-border); margin-top: 8px; }
+
+/* ---------- 同步说明 ---------- */
+.ww-sync-info { margin: 0 0 14px; padding: 0; border: 0; background: transparent; font-size: 12px; }
+.ww-sync-info summary { color: var(--ww-muted); min-height: 22px; }
+.ww-sync-info p { margin: 6px 0 0; padding: 10px 13px; border: var(--ww-hairline); border-radius: 10px; background: var(--ww-card); color: var(--ww-muted); }
+
+/* ---------- 素材 ---------- */
+.ww-material-filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 16px; align-items: end; }
+.ww-material-list { display: grid; gap: 12px; }
+.ww-material-card {
+  min-width: 0; padding: 15px 17px; border: var(--ww-hairline); border-radius: var(--ww-radius);
+  background: var(--ww-card); box-shadow: var(--ww-shadow);
+}
+.ww-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 7px !important; }
+.ww-badge { padding: 1px 8px; border-radius: 999px; background: var(--ww-sunken); color: var(--ww-muted); font-size: 11px; font-weight: 600; letter-spacing: .01em; }
+.ww-badge-accent { background: rgba(0, 0, 0, 0); background: color-mix(in srgb, var(--ww-accent) 13%, transparent); color: var(--ww-accent); }
+.ww-material-text { font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ww-material-card h3.ww-material-text { margin: 0 0 3px; font-size: 16px; font-weight: 650; }
+.ww-material-english { color: var(--ww-accent); font-size: 15px; margin-bottom: 0; }
+.ww-material-details { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--ww-border-soft); }
+.ww-material-details summary { min-height: 26px; }
+.ww-material-details strong { display: block; margin: 8px 0 2px; font-size: 11.5px; letter-spacing: .04em; color: var(--ww-faint); }
+.ww-material-card .ww-actions { margin-top: 10px; }
+.ww-material-card .ww-actions button { min-height: 32px; padding: 5px 10px; font-size: 12.5px; }
+.ww-material-recall .ww-material-text { font-size: 15px; }
+
+/* ---------- 折叠块与通用列表 ---------- */
+.word-workbench summary { cursor: pointer; color: var(--ww-muted); font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
+.word-workbench summary::before { content: '▸'; font-size: 9px; color: var(--ww-faint); }
+.word-workbench details[open] > summary::before { content: '▾'; }
+.word-workbench summary:hover { color: var(--ww-text); }
+.word-workbench details > p { margin: 8px 0 0; }
+.ww-list p { margin: 0 0 6px; }
+.ww-review-controls + .ww-review-note { margin-top: 14px; }
+
+/* ---------- 面板（录词/素材表单/话题/练习） ---------- */
+.ww-compose, .ww-import {
+  max-width: 100%; margin: 0 0 18px; padding: 16px 18px;
+  background: var(--ww-card); border: var(--ww-hairline); border-radius: var(--ww-radius);
+  box-shadow: var(--ww-shadow);
+}
+.ww-compose h2 { font-size: 17px; }
+.ww-compose h3 { margin-bottom: 6px; }
+.ww-compose > button { margin: 6px 6px 0 0; }
+.ww-compose > p + button { margin-top: 10px; }
+.ww-compose details { margin: 12px 0 4px; padding: 8px 12px; border: var(--ww-hairline); border-radius: var(--ww-radius-sm); background: transparent; }
+.ww-sense-edit { margin: 12px 0; padding: 10px 14px 14px; border: var(--ww-hairline); border-radius: 10px; background: rgba(120, 130, 125, .04); }
+.ww-sense-edit .ww-field { margin: 10px 0; }
+.ww-sense-edit > button { min-height: 32px; padding: 5px 10px; font-size: 12.5px; }
+.ww-topics .ww-field { max-width: 420px; }
+
+/* ---------- 说明与次级文字 ---------- */
+.ww-note { margin: 0 0 8px !important; font-size: 12px; line-height: 1.5; color: var(--ww-muted); }
+.ww-saved { margin: 0 0 12px !important; padding: 7px 11px; border-radius: 8px; font-size: 12.5px; color: var(--ww-accent); background: rgba(0, 0, 0, 0); background: color-mix(in srgb, var(--ww-accent) 12%, transparent); }
+.ww-path { margin: 0 0 8px !important; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 11.5px; color: var(--ww-faint); overflow-wrap: anywhere; }
+.ww-about { margin: 18px 0 0; padding-top: 10px; border-top: var(--ww-hairline); }
+.ww-about summary { color: var(--ww-faint); font-size: 11.5px; }
+.ww-about p { margin: 6px 0 0 !important; font-size: 11.5px; line-height: 1.6; color: var(--ww-muted); }
+.ww-sense-title { margin: 0 0 6px !important; font-size: 11.5px; font-weight: 650; letter-spacing: .04em; color: var(--ww-faint); }
+
+/* ---------- 表达打磨：模块内的用户稿与提示 ---------- */
+.ww-refinement { min-width: 0; }
+.ww-refinement-editor, .ww-refinement-saved, .ww-refinement-send, .ww-feedback-card {
+  margin-top: 16px; padding: 14px; border: var(--ww-hairline); border-radius: var(--ww-radius-sm); min-width: 0;
+}
+.ww-refinement-editor { background: color-mix(in srgb, var(--ww-accent) 4%, transparent); }
+.ww-refinement h3 { margin: 4px 0 10px; font-size: 15px; }
+.ww-refinement h4 { margin: 18px 0 8px; font-size: 13px; }
+.ww-refinement .ww-material-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ww-expression-picker { max-height: 320px; overflow-y: auto; margin: 8px 0 14px; border: var(--ww-hairline); border-radius: 8px; }
+.ww-expression-choice { display: flex; align-items: flex-start; gap: 10px; padding: 11px 10px; cursor: pointer; min-width: 0; line-height: 1.55; }
+.ww-expression-choice + .ww-expression-choice { border-top: var(--ww-hairline); }
+.word-workbench .ww-expression-choice input[type="checkbox"] { flex: 0 0 18px; width: 18px; height: 18px; min-height: 18px; margin: 3px 0 0; padding: 0; accent-color: var(--ww-accent); }
+.ww-expression-choice > span { min-width: 0; overflow-wrap: anywhere; }
+.ww-expression-choice span span, .ww-expression-choice small { display: block; white-space: pre-wrap; }
+.ww-expression-choice strong { font-size: 13px; }
+.ww-expression-choice small { color: var(--ww-muted); }
+.ww-feedback-item { border-left: 2px solid var(--ww-accent); padding-left: 12px; margin-bottom: 14px; }
+.ww-refinement-consent { margin: 10px 0; font-size: 12.5px; }
+@media (max-width: 620px) {
+  .ww-refinement-editor, .ww-refinement-saved, .ww-refinement-send, .ww-feedback-card { padding: 10px; }
+  .ww-refinement .ww-actions > button { max-width: 100%; white-space: normal; }
+  .ww-refinement .ww-field select { width: 100%; min-width: 0; }
+}
+
+/* ---------- 页脚 ---------- */
+.ww-footer { margin-top: 26px; padding-top: 12px; border-top: var(--ww-hairline); font-size: 11.5px; line-height: 1.65; color: var(--ww-faint); }
+
+/* ---------- 触屏 ---------- */
+@media (pointer: coarse) {
+  .word-workbench button { min-height: 44px; }
+  .word-workbench button.ww-ghost { min-height: 36px; }
+  .ww-modules button { min-height: 40px; }
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 620px) {
+  .word-workbench { padding: 10px 10px 28px; font-size: 14.5px; }
+  .ww-header { gap: 8px; margin-bottom: 14px; }
+  .ww-modules { width: 100%; }
+  .ww-modules button { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: 13px; }
+  .ww-module-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ww-subnav { width: 100%; }
+  .ww-subnav .ww-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ww-subnav button { min-width: 0; }
+  .ww-subnav button:last-child:nth-child(odd) { grid-column: span 2; }
+  .ww-module-heading p { font-size: 12px; }
+  .ww-stats > div { padding: 8px 10px; }
+  .ww-stats strong { font-size: 18px; }
+  .ww-stats span { font-size: 11px; }
+  .ww-main-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 6px; }
+  .ww-main-actions button { min-height: 44px; font-size: 13px; font-weight: 550; }
+  .ww-word-row { flex-direction: column; gap: 6px; padding: 10px; }
+  .ww-row-actions { justify-content: flex-start; max-width: none; gap: 2px; }
+  .ww-word-content h3 { font-size: 16px; }
+  .ww-review { margin: 2px 0 16px; padding: 14px; border-radius: 14px; }
+  .ww-prompt { font-size: 23px; }
+  .ww-grades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ww-answer-form input { font-size: 18px; }
+  .ww-material-filters { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ww-material-card { padding: 13px 14px; }
+  .ww-compose, .ww-import { padding: 13px 14px; }
+  .ww-eyebrow { font-size: 10px; letter-spacing: .07em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-workbench *, .word-workbench button { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Reading/recall and dictation share a reversible, ungraded comparison surface. */
+.ww-recitation-comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin: 16px 0; }
+.ww-recitation-comparison > section { min-width: 0; padding: 14px; border: var(--ww-hairline); border-radius: 12px; background: var(--ww-bg); }
+.ww-recitation-comparison h3 { margin-top: 0; }
+.ww-recitation-mine textarea { min-height: 220px; resize: vertical; }
+.ww-recitation-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.9; }
+.ww-recitation-extract { margin-top: 18px; padding-top: 12px; border-top: var(--ww-hairline); }
+.ww-recitation-segments { align-items: center; margin: 12px 0; }
+.ww-inline-rewrite { border: 1px solid var(--ww-accent); border-radius: 12px; padding: 16px; margin: 12px 0; background: var(--ww-bg); }
+.ww-inline-rewrite textarea { min-height: 90px; }
+.ww-inline-rewrite .ww-rewrite-selected { border-left: 3px solid var(--ww-accent); padding: 8px 12px; background: var(--ww-sunken); }
+.ww-inline-rewrite .ww-rewrite-after { padding: 10px 0; line-height: 1.8; }
+.ww-rewrite-ai { margin-top: 14px; padding-top: 10px; border-top: var(--ww-hairline); }
+.ww-rewrite-history { margin: 10px 0; }
+@media (max-width: 700px) {
+  .ww-recitation-comparison { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ww-recitation-comparison > section { padding: 12px; }
+  .ww-recitation-mine textarea { min-height: 160px; }
+}
+
+/* Vocabulary only. Append after the base stylesheet; no other module is restyled. */
+.word-workbench.ww-vocabulary {
+  --ww-radius: 12px;
+  --ww-radius-lg: 18px;
+  --ww-shadow: none;
+  --ww-sunken: var(--background-secondary-alt, var(--background-secondary, var(--background-primary)));
+  max-width: 960px;
+  padding: clamp(16px, 3vw, 32px) clamp(14px, 3vw, 32px) 40px;
+  line-height: 1.65;
+}
+.word-workbench.ww-vocabulary :is(button, input, select) { min-height: 44px; }
+.word-workbench.ww-vocabulary button { box-shadow: none; word-break: normal; }
+.word-workbench.ww-vocabulary :is(h1, h2, h3, p, button, label) { word-break: normal; overflow-wrap: break-word; }
+.word-workbench.ww-vocabulary .ww-header { gap: 16px; margin-bottom: 24px; }
+.word-workbench.ww-vocabulary .ww-brand h1 { font-size: 20px; }
+.word-workbench.ww-vocabulary .ww-brand p { font-size: 12px; letter-spacing: 0; }
+.word-workbench.ww-vocabulary .ww-modules { background: transparent; border: 0; padding: 0; gap: 4px; }
+.word-workbench.ww-vocabulary .ww-modules button { min-height: 44px; padding: 8px 12px; }
+.word-workbench.ww-vocabulary .ww-modules button.ww-primary { background: var(--ww-sunken); color: var(--ww-text); box-shadow: none; }
+.word-workbench.ww-vocabulary .ww-module-bar { margin-bottom: 18px; }
+.word-workbench.ww-vocabulary .ww-subnav button { border-color: transparent; background: transparent; padding: 8px 12px; }
+.word-workbench.ww-vocabulary .ww-subnav button.ww-primary { color: var(--ww-text); background: var(--ww-sunken); border-color: transparent; box-shadow: none; }
+.word-workbench.ww-vocabulary .ww-stats { gap: 8px 24px; padding: 0 0 20px; margin: 0 0 24px; border-bottom: 1px solid var(--ww-border); }
+.word-workbench.ww-vocabulary .ww-stats > div { min-width: 78px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; gap: 4px; }
+.word-workbench.ww-vocabulary .ww-stats strong { font-size: 21px; }
+.word-workbench.ww-vocabulary .ww-stats span { font-size: 12px; letter-spacing: 0; }
+
+/* One obvious starting point, with the optional modes folded away. */
+.word-workbench.ww-vocabulary .ww-learning-hero { padding: clamp(22px, 4vw, 38px); margin: 0 0 28px; border: 1px solid var(--ww-border); border-radius: 18px; background: var(--ww-card); }
+.word-workbench.ww-vocabulary .ww-hero-heading { margin-bottom: 24px; max-width: 56ch; }
+.word-workbench.ww-vocabulary .ww-hero-heading .ww-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .04em; margin-bottom: 10px; white-space: normal; }
+.word-workbench.ww-vocabulary .ww-hero-heading h2 { font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; line-height: 1.3; letter-spacing: -.035em; margin-bottom: 10px; }
+.word-workbench.ww-vocabulary .ww-hero-subtitle { color: var(--ww-muted); font-size: 14px; line-height: 1.75; margin: 0; }
+.word-workbench.ww-vocabulary .ww-session-settings { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 20px; align-items: end; }
+.word-workbench.ww-vocabulary .ww-session-settings label { display: flex; flex: 0 1 200px; min-width: 0; flex-direction: column; gap: 7px; color: var(--ww-muted); font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-session-settings .ww-field { margin: 0; }
+.word-workbench.ww-vocabulary .ww-session-settings .ww-field { margin: 0; }
+.word-workbench.ww-vocabulary .ww-session-settings select { width: 100%; color: var(--ww-text); background: var(--ww-bg); font-size: 14px; }
+.word-workbench.ww-vocabulary button.ww-hero-start { min-height: 48px; min-width: 200px; padding: 12px 24px; font-size: 15px; font-weight: 650; }
+.word-workbench.ww-vocabulary .ww-session-secondary { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ww-border); }
+.word-workbench.ww-vocabulary .ww-session-secondary summary { min-height: 44px; font-size: 13px; }
+.word-workbench.ww-vocabulary .ww-session-secondary .ww-actions { margin-top: 12px; }
+.word-workbench.ww-vocabulary .ww-session-secondary button { margin: 8px 6px 0 0; font-size: 13px; background: transparent; }
+.word-workbench.ww-vocabulary .ww-session-secondary button.ww-primary { color: var(--ww-text); border-color: var(--ww-border); box-shadow: none; }
+.word-workbench.ww-vocabulary .ww-list-count { margin-bottom: 12px; }
+.word-workbench.ww-vocabulary .ww-word-row { padding: 16px 4px; border-radius: 0; }
+.word-workbench.ww-vocabulary .ww-word-row:hover { border-color: transparent; border-bottom-color: var(--ww-border); }
+
+/* Keep the exit and safety information, remove the app-navigation noise. */
+.word-workbench.ww-vocabulary.ww-in-review .ww-header { display: none; }
+.word-workbench.ww-vocabulary.ww-in-review :is(.ww-sync-info, .ww-banner) { display: block; }
+.word-workbench.ww-vocabulary .ww-sync-info { font-size: 12px; margin-bottom: 16px; }
+.word-workbench.ww-vocabulary .ww-sync-info summary { min-height: 44px; }
+.word-workbench.ww-vocabulary .ww-review { max-width: 720px; margin: 16px auto 28px; padding: clamp(22px, 4vw, 36px); box-shadow: none; border-color: var(--ww-border); }
+.word-workbench.ww-vocabulary .ww-review-top { flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.word-workbench.ww-vocabulary .ww-review-top > button { margin-left: auto; min-height: 44px; }
+.word-workbench.ww-vocabulary .ww-review-top .ww-eyebrow { font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-review-top .ww-progress { min-width: 48px; }
+.word-workbench.ww-vocabulary .ww-review:not(.ww-review-finished) .ww-prompt { font-size: clamp(28px, 4.8vw, 40px); line-height: 1.4; margin-bottom: 20px !important; }
+.word-workbench.ww-vocabulary .ww-answer-form { gap: 16px; margin-top: 20px; }
+.word-workbench.ww-vocabulary .ww-answer-form input { min-height: 54px; font-size: 21px; padding: 12px 14px; background: var(--ww-bg); }
+.word-workbench.ww-vocabulary .ww-review-controls { gap: 10px; margin-top: 24px; }
+.word-workbench.ww-vocabulary .ww-review-controls > button { min-height: 46px; padding: 11px 18px; }
+.word-workbench.ww-vocabulary .ww-grades { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.word-workbench.ww-vocabulary .ww-grades button { min-height: 58px; font-size: 14px; }
+.word-workbench.ww-vocabulary .ww-result { margin: 22px 0; padding: 18px; background: var(--ww-bg); }
+.word-workbench.ww-vocabulary .ww-correct { border-left-color: var(--ww-ok); }
+.word-workbench.ww-vocabulary .ww-incorrect { border-left-color: var(--ww-warn); }
+.word-workbench.ww-vocabulary .ww-correct-word { font-size: 26px; }
+.word-workbench.ww-vocabulary .ww-result-note { color: var(--ww-muted); font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-hint-row button.ww-ghost { min-height: 44px; }
+
+/* Completion is a learning recap, not a dashboard of disconnected counters. */
+.word-workbench.ww-vocabulary .ww-review-finished { text-align: left; }
+.word-workbench.ww-vocabulary .ww-review-finished .ww-review-top { margin-bottom: 20px; }
+.word-workbench.ww-vocabulary .ww-group-title { font-size: 24px; line-height: 1.4; margin-bottom: 18px; }
+.word-workbench.ww-vocabulary .ww-group-summary { padding: 0; background: transparent; border: 0; }
+.word-workbench.ww-vocabulary .ww-completion-mark { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ww-sunken); color: var(--ww-ok); font-size: 21px; margin-bottom: 12px; }
+.word-workbench.ww-vocabulary .ww-group-lead { font-size: 15px; margin-bottom: 18px; }
+.word-workbench.ww-vocabulary .ww-completion-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; line-height: 1.3; }
+.word-workbench.ww-vocabulary .ww-completion-total strong { font-size: 44px; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.word-workbench.ww-vocabulary .ww-completion-total span { color: var(--ww-muted); font-size: 14px; }
+.word-workbench.ww-vocabulary .ww-completion-split { color: var(--ww-muted); font-size: 13px; margin: 8px 0 24px; }
+.word-workbench.ww-vocabulary .ww-recap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
+.word-workbench.ww-vocabulary .ww-recap-card { min-width: 0; padding: 18px; background: var(--ww-bg); border: 1px solid var(--ww-border); border-radius: 12px; }
+.word-workbench.ww-vocabulary .ww-recap-card h3 { font-size: 14px; margin-bottom: 12px; }
+.word-workbench.ww-vocabulary .ww-recap-value { display: block; font-size: 28px; line-height: 1.3; font-weight: 650; font-variant-numeric: tabular-nums; }
+.word-workbench.ww-vocabulary .ww-recap-label { display: block; color: var(--ww-muted); font-size: 12px; margin-top: 4px; }
+.word-workbench.ww-vocabulary .ww-recognition-breakdown { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--ww-border); color: var(--ww-muted); font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-needs-section { padding: 0 0 18px; }
+.word-workbench.ww-vocabulary .ww-needs-section h3 { margin-bottom: 10px; font-size: 14px; }
+.word-workbench.ww-vocabulary .ww-group-needs { display: flex; flex-wrap: wrap; gap: 7px; color: var(--ww-muted); font-size: 13px; }
+.word-workbench.ww-vocabulary .ww-word-pill { display: inline-block; padding: 3px 10px; background: var(--ww-sunken); border-radius: 6px; color: var(--ww-text); overflow-wrap: anywhere; }
+.word-workbench.ww-vocabulary .ww-recap-details { padding: 14px 0; border-top: 1px solid var(--ww-border); color: var(--ww-muted); font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-recap-details summary { min-height: 44px; font-size: 12px; }
+.word-workbench.ww-vocabulary .ww-summary-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.word-workbench.ww-vocabulary .ww-summary-actions button { min-height: 46px; padding: 11px 20px; }
+
+@media (max-width: 620px) {
+  .word-workbench.ww-vocabulary { padding: 16px 14px 28px; }
+  .word-workbench.ww-vocabulary .ww-header { gap: 12px; margin-bottom: 18px; }
+  .word-workbench.ww-vocabulary .ww-modules { flex-wrap: wrap; width: auto; }
+  .word-workbench.ww-vocabulary .ww-modules button { flex: 0 1 auto; padding: 8px 11px; }
+  .word-workbench.ww-vocabulary .ww-subnav .ww-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+  .word-workbench.ww-vocabulary .ww-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; padding-bottom: 18px; }
+  .word-workbench.ww-vocabulary .ww-stats > div { min-width: 0; }
+  .word-workbench.ww-vocabulary .ww-stats strong { font-size: 19px; }
+  .word-workbench.ww-vocabulary .ww-stats span { font-size: 11px; white-space: normal; }
+  .word-workbench.ww-vocabulary .ww-learning-hero { padding: 22px 18px; margin-bottom: 24px; }
+  .word-workbench.ww-vocabulary .ww-hero-heading { margin-bottom: 22px; }
+  .word-workbench.ww-vocabulary .ww-session-settings { gap: 12px; }
+  .word-workbench.ww-vocabulary .ww-session-settings label { flex: 1 1 110px; }
+  .word-workbench.ww-vocabulary button.ww-hero-start { width: 100%; min-width: 0; }
+  .word-workbench.ww-vocabulary .ww-review { margin: 8px auto 20px; padding: 20px 16px; }
+  .word-workbench.ww-vocabulary .ww-review-top { gap: 8px; margin-bottom: 24px; }
+  .word-workbench.ww-vocabulary .ww-review-top .ww-progress-label { font-size: 11px; }
+  .word-workbench.ww-vocabulary .ww-review-top > button { padding: 8px 9px; }
+  .word-workbench.ww-vocabulary .ww-review-finished { padding: 16px; }
+  .word-workbench.ww-vocabulary .ww-review-finished .ww-review-top { margin-bottom: 12px; }
+  .word-workbench.ww-vocabulary .ww-completion-mark { width: 30px; height: 30px; font-size: 18px; margin-bottom: 8px; }
+  .word-workbench.ww-vocabulary .ww-group-title { margin-bottom: 10px; }
+  .word-workbench.ww-vocabulary .ww-group-lead { margin-bottom: 12px; }
+  .word-workbench.ww-vocabulary .ww-completion-total strong { font-size: 36px; }
+  .word-workbench.ww-vocabulary .ww-completion-split { margin: 6px 0 16px; }
+  .word-workbench.ww-vocabulary .ww-recap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+  .word-workbench.ww-vocabulary .ww-recap-card { padding: 14px 12px; }
+  .word-workbench.ww-vocabulary .ww-recap-card h3 { font-size: 13px; margin-bottom: 8px; }
+  .word-workbench.ww-vocabulary .ww-recap-value { font-size: 26px; }
+  .word-workbench.ww-vocabulary .ww-recognition-breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; padding-top: 10px; margin-top: 10px; }
+  .word-workbench.ww-vocabulary .ww-needs-section { padding-bottom: 10px; }
+  .word-workbench.ww-vocabulary .ww-recap-details { padding: 8px 0; }
+  .word-workbench.ww-vocabulary .ww-summary-actions { margin-top: 14px; }
+  .word-workbench.ww-vocabulary .ww-summary-actions { flex-direction: column; }
+  .word-workbench.ww-vocabulary .ww-summary-actions button { width: 100%; }
+  .word-workbench.ww-vocabulary .ww-review-controls:not(.ww-grades) > button { flex: 1 1 120px; }
+}
+
+@media (max-width: 359px) {
+  .word-workbench.ww-vocabulary .ww-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .word-workbench.ww-vocabulary .ww-session-settings label { flex: 1 1 100%; }
+  .word-workbench.ww-vocabulary .ww-recap-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.word-workbench.ww-vocabulary.ww-in-review > .ww-stats { display: none; }
+
+/* Focused compose only. Never hide errors, sync notices or pending writes. */
+.word-workbench.ww-compose-focus {
+  --ww-compose-accent: #286458;
+  --ww-compose-accent-text: #ffffff;
+  --ww-compose-tint: #edf5f0;
+  --ww-target-text: #754400;
+  --ww-target-bg: #fff2d9;
+  --ww-english-text: #305d96;
+  --ww-meaning-text: #735090;
+  --ww-phonetic-text: #627284;
+  max-width: 800px;
+}
+.theme-dark .word-workbench.ww-compose-focus {
+  --ww-compose-accent: #97cfb6;
+  --ww-compose-accent-text: #142a23;
+  --ww-compose-tint: #273c33;
+  --ww-target-text: #f5ce87;
+  --ww-target-bg: #493b25;
+  --ww-english-text: #aacbf8;
+  --ww-meaning-text: #d5b6ed;
+  --ww-phonetic-text: #afbdcc;
+}
+.word-workbench.ww-compose-focus .ww-brand,
+.word-workbench.ww-compose-focus .ww-module-bar,
+.word-workbench.ww-compose-focus .ww-stats,
+.word-workbench.ww-compose-focus .ww-learning-day { display: none; }
+.word-workbench.ww-compose-focus .ww-header { margin-bottom: 14px; }
+.word-workbench.ww-compose-focus .ww-modules button.ww-primary {
+  color: var(--ww-compose-accent); background: var(--ww-compose-tint);
+}
+.word-workbench .ww-free-compose {
+  padding: clamp(18px, 4vw, 30px); border: 0;
+  border-radius: 16px; background: var(--background-primary, #fff);
+  box-shadow: none;
+}
+.word-workbench .ww-free-compose > h2 { font-size: 25px; margin: 0 0 22px; color: var(--text-normal, #222); }
+.word-workbench .ww-free-compose .ww-lookup-bar { display: flex; align-items: end; gap: 10px; }
+.word-workbench .ww-free-compose .ww-lookup-bar .ww-field { flex: 1; min-width: 0; margin: 0; }
+.word-workbench .ww-free-compose .ww-lookup-trigger { flex: 0 0 auto; margin: 0; }
+.word-workbench .ww-free-compose .ww-primary {
+  background: var(--ww-compose-accent); color: var(--ww-compose-accent-text);
+  border-color: transparent; box-shadow: none; min-height: 44px;
+}
+.word-workbench .ww-free-compose :is(input, select, textarea) {
+  background: var(--background-secondary, #f6f8f6); border-color: transparent;
+  border-radius: 9px; min-height: 46px; max-width: 100%;
+}
+.word-workbench .ww-free-compose :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--ww-compose-accent); outline-offset: 2px;
+}
+.word-workbench .ww-online-dictionary {
+  margin-block: 10px 14px; padding: 0; min-width: 0;
+  background: transparent; color: var(--text-normal, #222); overflow-wrap: anywhere;
+}
+.word-workbench .ww-online-dictionary h4 { margin-block: 18px 7px; }
+.word-workbench .ww-online-dictionary .ww-online-results > h4 { font-size: 24px; color: var(--ww-english-text); }
+.word-workbench .ww-online-dictionary p { margin-block: 6px; }
+.word-workbench .ww-online-dictionary .ww-online-phonetic { display: inline-block; margin-right: 18px; font-family: var(--font-text, sans-serif); }
+.word-workbench .ww-online-dictionary select { width: 100%; min-height: 46px; }
+.word-workbench .ww-online-dictionary :is(.ww-online-privacy, .ww-online-scope, .ww-online-notice) {
+  color: var(--text-muted, #666); font-size: 12px; line-height: 1.6;
+}
+.word-workbench .ww-online-dictionary .ww-online-example {
+  margin-block: 12px; padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--ww-compose-accent);
+}
+.word-workbench .ww-online-dictionary .ww-online-error { color: var(--text-error, var(--color-orange, #8b3a16)); }
+.word-workbench .ww-online-dictionary a { color: var(--ww-compose-accent); font-size: 12px; }
+.word-workbench .ww-free-compose summary { min-height: 44px; padding-block: 10px; box-sizing: border-box; cursor: pointer; }
+.word-workbench .ww-free-compose :is(.ww-online-reference, .ww-compose-more) {
+  padding: 0; margin-block: 12px; background: transparent; border: 0;
+  border-top: 1px solid var(--background-modifier-border, #ddd); border-radius: 0;
+}
+.word-workbench .ww-free-compose .ww-compose-more > summary { color: var(--text-muted, #666); font-size: 13px; }
+.word-workbench .ww-free-compose.ww-online-chosen .ww-compose-preview.ww-phonetic { display: none; }
+.word-workbench .ww-free-compose .ww-compose-preview { color: var(--ww-meaning-text); font-size: 14px; font-weight: 600; }
+.word-workbench .ww-free-compose .ww-form-actions { margin-top: 14px; }
+.word-workbench .ww-free-compose .ww-form-actions .ww-primary { min-width: 100px; }
+/* Emphasize the learning target, not arbitrary dictionary columns. */
+.word-workbench .ww-free-compose .ww-lookup-bar input,
+.word-workbench .ww-online-dictionary .ww-online-example p:first-child { color: var(--ww-english-text); }
+.word-workbench .ww-online-dictionary select { color: var(--ww-meaning-text); font-weight: 600; }
+.word-workbench .ww-online-dictionary .ww-online-phonetic { color: var(--ww-phonetic-text); }
+.word-workbench .ww-online-dictionary .ww-online-example p:nth-child(2) { color: var(--text-muted, #666); }
+.word-workbench .ww-online-dictionary .ww-target-word {
+  color: var(--ww-target-text); background: var(--ww-target-bg);
+  border-radius: 3px; padding-inline: 2px; font-weight: 700;
+}
+@media (max-width: 360px) {
+  .word-workbench .ww-free-compose .ww-lookup-bar { flex-wrap: wrap; }
+  .word-workbench .ww-free-compose .ww-lookup-trigger { width: 100%; }
+}
+
+/* Translation, writing and practice only; appended after base + vocabulary CSS. */
+.word-workbench.ww-secondary {
+  --ww-radius: 12px;
+  --ww-radius-lg: 18px;
+  --ww-shadow: none;
+  --ww-sunken: var(--background-secondary-alt, var(--background-secondary, var(--ww-bg)));
+  max-width: 960px;
+  padding: clamp(16px, 3vw, 32px) clamp(14px, 3vw, 32px) 40px;
+  line-height: 1.65;
+}
+.word-workbench.ww-secondary :is(button, input:not([type="checkbox"]), select, summary) { min-height: 44px; }
+.word-workbench.ww-secondary button { box-shadow: none; word-break: normal; }
+.word-workbench.ww-secondary button:focus-visible { outline: 2px solid var(--ww-accent); outline-offset: 3px; }
+.word-workbench.ww-secondary :is(h1, h2, h3, h4, p, button, label, summary) { overflow-wrap: anywhere; }
+.word-workbench.ww-secondary :is(section, article, nav, .ww-actions, .ww-field) { min-width: 0; }
+.word-workbench.ww-secondary :is(textarea, input, select) { background: var(--ww-bg); }
+.word-workbench.ww-secondary textarea { line-height: 1.8; }
+.word-workbench.ww-secondary .ww-header { gap: 16px; margin-bottom: 24px; }
+.word-workbench.ww-secondary .ww-brand h1 { font-size: 20px; }
+.word-workbench.ww-secondary .ww-brand p { font-size: 12px; letter-spacing: 0; }
+.word-workbench.ww-secondary .ww-modules { background: transparent; border: 0; padding: 0; gap: 4px; }
+.word-workbench.ww-secondary .ww-modules button { padding: 8px 12px; }
+.word-workbench.ww-secondary .ww-modules button.ww-primary { background: var(--ww-sunken); color: var(--ww-text); box-shadow: none; }
+.word-workbench.ww-secondary .ww-module-bar { margin-bottom: 18px; justify-content: flex-start; }
+.word-workbench.ww-secondary .ww-subnav button { border-color: transparent; background: transparent; padding: 8px 12px; }
+.word-workbench.ww-secondary .ww-subnav :is(button.ww-primary, button.ww-chip-on) { color: var(--ww-text); background: var(--ww-sunken); border-color: transparent; box-shadow: none; }
+.word-workbench.ww-secondary .ww-subnav .ww-nav-secondary { color: var(--ww-muted); }
+.word-workbench.ww-secondary .ww-stats { display: flex; gap: 8px 24px; padding: 0 0 20px; margin: 0 0 24px; border-bottom: 1px solid var(--ww-border); }
+.word-workbench.ww-secondary .ww-stats > div { min-width: 78px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; gap: 4px; }
+.word-workbench.ww-secondary .ww-stats strong { font-size: 21px; }
+.word-workbench.ww-secondary .ww-stats span { font-size: 12px; letter-spacing: 0; }
+.word-workbench.ww-secondary .ww-sync-info { display: block; font-size: 12px; margin-bottom: 16px; }
+.word-workbench.ww-secondary :is(.ww-banner, .ww-error) { display: block; line-height: 1.7; }
+.word-workbench.ww-secondary .ww-section-heading { margin: 0 0 22px; max-width: 64ch; }
+.word-workbench.ww-secondary .ww-section-heading h2 { font-size: clamp(25px, 3.4vw, 32px); line-height: 1.35; letter-spacing: -.03em; margin-bottom: 8px; }
+.word-workbench.ww-secondary .ww-section-description { font-size: 14px; color: var(--ww-muted); }
+
+/* Library: one readable column, subdued metadata, clear entry points. */
+.word-workbench.ww-secondary .ww-material-toolbar { padding: 20px; border: 1px solid var(--ww-border); border-radius: 16px; background: var(--ww-card); margin-bottom: 24px; }
+.word-workbench.ww-secondary .ww-material-library-actions { display: flex; gap: 10px; margin-bottom: 18px; }
+.word-workbench.ww-secondary .ww-material-library-actions button { padding: 11px 18px; }
+.word-workbench.ww-secondary .ww-material-filters { gap: 0 16px; }
+.word-workbench.ww-secondary .ww-material-filters .ww-field { margin: 0; }
+.word-workbench.ww-secondary .ww-material-list { gap: 16px; }
+.word-workbench.ww-secondary .ww-material-card { padding: 22px 24px; box-shadow: none; }
+.word-workbench.ww-secondary .ww-card-meta { gap: 6px 8px; margin-bottom: 14px !important; font-size: 12px; color: var(--ww-muted); }
+.word-workbench.ww-secondary .ww-badge { font-weight: 500; border-radius: 6px; }
+.word-workbench.ww-secondary .ww-material-card h3.ww-material-text { font-size: 16px; font-weight: 600; line-height: 1.75; margin-bottom: 8px; }
+.word-workbench.ww-secondary .ww-material-english { font-size: 16px; line-height: 1.85; color: var(--ww-text); }
+.word-workbench.ww-secondary .ww-material-text { line-height: 1.8; }
+.word-workbench.ww-secondary .ww-material-label { font-size: 11px; font-weight: 500; color: var(--ww-muted); line-height: 1.5; margin: 14px 0 5px; letter-spacing: .02em; }
+.word-workbench.ww-secondary .ww-material-details { border-top-style: solid; margin-top: 16px; padding-top: 6px; }
+.word-workbench.ww-secondary .ww-material-details strong { font-size: 12px; color: var(--ww-muted); letter-spacing: 0; margin-top: 14px; }
+.word-workbench.ww-secondary .ww-material-card-actions { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--ww-border); gap: 4px 8px; }
+.word-workbench.ww-secondary .ww-material-card .ww-actions button { padding: 8px 10px; }
+.word-workbench.ww-secondary .ww-inline-rewrite-action { margin-top: 10px; }
+
+/* Editors retain provenance and all explicit external-send consent controls. */
+.word-workbench.ww-secondary :is(.ww-compose, .ww-import) { padding: 24px; margin-bottom: 24px; box-shadow: none; }
+.word-workbench.ww-secondary .ww-compose h2 { font-size: 21px; line-height: 1.4; margin-bottom: 16px; }
+.word-workbench.ww-secondary .ww-material-basics > .ww-field { max-width: 420px; }
+.word-workbench.ww-secondary .ww-editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.word-workbench.ww-secondary .ww-editor-grid textarea { min-height: 220px; }
+.word-workbench.ww-secondary .ww-material-sourcegroup { border-top: 1px solid var(--ww-border); padding-top: 12px; margin-top: 20px; }
+.word-workbench.ww-secondary .ww-material-optional { margin: 20px 0; }
+.word-workbench.ww-secondary .ww-material-optional > summary { font-size: 13px; }
+.word-workbench.ww-secondary .ww-form-actions { margin-top: 24px; gap: 10px; }
+.word-workbench.ww-secondary :is(.ww-refinement-editor, .ww-refinement-saved, .ww-refinement-send, .ww-feedback-card) { padding: 22px; margin-top: 22px; background: var(--ww-bg); border-color: var(--ww-border); }
+.word-workbench.ww-secondary .ww-refinement-editor textarea { min-height: 180px; }
+.word-workbench.ww-secondary .ww-refinement h3 { font-size: 16px; margin-bottom: 14px; }
+.word-workbench.ww-secondary .ww-refinement h4 { font-size: 14px; line-height: 1.6; }
+.word-workbench.ww-secondary .ww-refinement-send { border-left: 3px solid var(--ww-accent); }
+.word-workbench.ww-secondary .ww-refinement-consent { padding: 10px 0; line-height: 1.8; }
+.word-workbench.ww-secondary .ww-expression-choice { min-height: 44px; padding: 14px 12px; }
+.word-workbench.ww-secondary .ww-feedback-item { margin: 16px 0; line-height: 1.8; }
+.word-workbench.ww-secondary .ww-inline-rewrite { padding: 20px; border-color: var(--ww-border); margin: 18px 0; }
+.word-workbench.ww-secondary .ww-inline-rewrite textarea { min-height: 130px; }
+.word-workbench.ww-secondary .ww-inline-rewrite .ww-rewrite-selected { border-left-color: var(--ww-border); }
+.word-workbench.ww-secondary .ww-review { max-width: 100%; padding: 28px; margin: 12px auto 24px; border-color: var(--ww-border); box-shadow: none; }
+.word-workbench.ww-secondary .ww-review-top { flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.word-workbench.ww-secondary .ww-review-top .ww-eyebrow { white-space: normal; font-size: 12px; }
+.word-workbench.ww-secondary .ww-review-top > button { margin-left: auto; }
+.word-workbench.ww-secondary .ww-material-recall .ww-prompt { font-size: clamp(21px, 3vw, 27px); line-height: 1.7; }
+.word-workbench.ww-secondary .ww-recitation-comparison { gap: 18px; }
+.word-workbench.ww-secondary .ww-recitation-comparison > section { padding: 20px; }
+.word-workbench.ww-secondary .ww-recitation-text { line-height: 1.9; }
+.word-workbench.ww-secondary .ww-recitation-segments { gap: 8px; }
+.word-workbench.ww-secondary .ww-review-controls { gap: 10px; margin-top: 24px; }
+
+/* Practice: primary workflow first; maintenance remains separately discoverable. */
+.word-workbench.ww-secondary .ww-practice-hero { padding: 28px; border: 1px solid var(--ww-border); border-radius: 18px; background: var(--ww-card); margin-bottom: 24px; }
+.word-workbench.ww-secondary .ww-practice-heading { max-width: 60ch; margin-bottom: 22px; }
+.word-workbench.ww-secondary .ww-practice-heading h2 { font-size: clamp(25px, 3.4vw, 32px); line-height: 1.35; letter-spacing: -.03em; margin-bottom: 10px; }
+.word-workbench.ww-secondary .ww-practice-heading p { font-size: 14px; color: var(--ww-muted); line-height: 1.8; }
+.word-workbench.ww-secondary .ww-practice-settings { max-width: 420px; margin: 18px 0; }
+.word-workbench.ww-secondary .ww-practice-settings .ww-field { margin: 0; }
+.word-workbench.ww-secondary .ww-practice-primary-actions { display: flex; gap: 10px; margin: 20px 0 14px; }
+.word-workbench.ww-secondary .ww-practice-primary-actions button { min-height: 48px; padding: 12px 22px; }
+.word-workbench.ww-secondary .ww-practice-secondary { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--ww-border); }
+.word-workbench.ww-secondary .ww-practice-secondary summary { font-size: 13px; }
+.word-workbench.ww-secondary .ww-practice-secondary button { margin-top: 12px; }
+.word-workbench.ww-secondary .ww-practice-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 18px; align-items: start; }
+.word-workbench.ww-secondary .ww-practice-grid > section { padding: 22px; margin: 0; }
+.word-workbench.ww-secondary .ww-practice-grid h3 { font-size: 16px; margin-bottom: 12px; }
+.word-workbench.ww-secondary .ww-practice-inbox .ww-list p { padding: 10px 0; border-bottom: 1px solid var(--ww-border); font-size: 13px; }
+.word-workbench.ww-secondary .ww-practice-note { gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--ww-border); }
+.word-workbench.ww-secondary .ww-practice-note > button:first-child { flex: 1 1 180px; text-align: left; }
+.word-workbench.ww-secondary .ww-practice-note > span { flex: 1 1 100%; font-size: 12px; overflow-wrap: anywhere; }
+.word-workbench.ww-secondary .ww-path { line-height: 1.75; overflow-wrap: anywhere; }
+.word-workbench.ww-secondary .ww-empty { padding: 24px 16px; background: transparent; line-height: 1.8; }
+.word-workbench.ww-secondary .ww-about { margin-top: 24px; }
+
+@media (max-width: 700px) {
+  .word-workbench.ww-secondary :is(.ww-editor-grid, .ww-recitation-comparison, .ww-practice-grid) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .word-workbench.ww-secondary .ww-editor-grid textarea { min-height: 180px; }
+}
+@media (max-width: 620px) {
+  .word-workbench.ww-secondary { padding: 16px 14px 28px; }
+  .word-workbench.ww-secondary .ww-header { gap: 12px; margin-bottom: 18px; }
+  .word-workbench.ww-secondary .ww-modules { flex-wrap: wrap; width: auto; }
+  .word-workbench.ww-secondary .ww-modules button { flex: 0 1 auto; padding: 8px 11px; }
+  .word-workbench.ww-secondary .ww-subnav .ww-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+  .word-workbench.ww-secondary .ww-subnav button { flex: 0 1 auto; }
+  .word-workbench.ww-secondary .ww-stats { gap: 10px 24px; padding-bottom: 18px; margin-bottom: 20px; }
+  .word-workbench.ww-secondary .ww-stats strong { font-size: 19px; }
+  .word-workbench.ww-secondary .ww-section-heading { margin-bottom: 18px; }
+  .word-workbench.ww-secondary :is(.ww-material-toolbar, .ww-material-card, .ww-compose, .ww-import, .ww-review, .ww-practice-hero) { padding: 20px 16px; }
+  .word-workbench.ww-secondary .ww-material-filters { gap: 14px; }
+  .word-workbench.ww-secondary :is(.ww-refinement-editor, .ww-refinement-saved, .ww-refinement-send, .ww-feedback-card, .ww-inline-rewrite) { padding: 16px 12px; }
+  .word-workbench.ww-secondary .ww-recitation-comparison > section { padding: 16px 12px; }
+  .word-workbench.ww-secondary .ww-practice-grid > section { padding: 20px 16px; }
+  .word-workbench.ww-secondary .ww-practice-primary-actions { flex-wrap: wrap; }
+  .word-workbench.ww-secondary .ww-practice-primary-actions > button { flex: 1 1 140px; }
+  .word-workbench.ww-secondary .ww-material-library-actions > button { flex: 1 1 130px; }
+  .word-workbench.ww-secondary .ww-form-actions > button { flex: 1 1 110px; }
+}
+/* Base review mode hides these globally; secondary recall must retain navigation and notices. */
+.word-workbench.ww-secondary.ww-in-review .ww-module-bar { display: flex; }
+.word-workbench.ww-secondary.ww-in-review .ww-stats { display: flex; }
+.word-workbench.ww-secondary.ww-in-review :is(.ww-sync-info, .ww-banner, .ww-error, .ww-about) { display: block; }
+
+/* Semantic roles only: English, meaning, phonetic. Status/consent colors stay intact. */
+.word-workbench {
+  --ww-english-text: #305d96;
+  --ww-meaning-text: #735090;
+  --ww-phonetic-text: #627284;
+}
+.theme-dark .word-workbench {
+  --ww-english-text: #aacbf8;
+  --ww-meaning-text: #d5b6ed;
+  --ww-phonetic-text: #afbdcc;
+}
+.word-workbench.ww-vocabulary :is(.ww-word-content > h3, .ww-correct-word),
+.word-workbench.ww-vocabulary .ww-review[data-mode="recognition"] .ww-prompt,
+.word-workbench.ww-vocabulary .ww-answer-form input,
+.word-workbench.ww-secondary .ww-material-english,
+.word-workbench.ww-secondary .ww-recitation-original .ww-recitation-text,
+.word-workbench.ww-secondary .ww-reference > .ww-material-text:first-child,
+.word-workbench.ww-secondary .ww-expression-choice > span > .ww-material-text {
+  color: var(--ww-english-text);
+}
+.word-workbench.ww-vocabulary :is(.ww-senses, .ww-definition),
+.word-workbench.ww-vocabulary .ww-review[data-mode="spelling"] .ww-prompt,
+.word-workbench.ww-secondary .ww-material-chinese {
+  color: var(--ww-meaning-text);
+}
+.word-workbench.ww-vocabulary .ww-phonetic { color: var(--ww-phonetic-text); }
+.word-workbench[data-ww-screen="visuals"] :is(.ww-stats, .ww-learning-day) { display: none; }
+/* Long forms keep labels neutral, but entered bilingual content has clear roles. */
+.word-workbench.ww-secondary .ww-editor-grid .ww-field:first-child textarea { color: var(--ww-meaning-text); }
+.word-workbench.ww-secondary .ww-editor-grid .ww-field:nth-child(2) textarea { color: var(--ww-english-text); }
+
+/* Read-only learning footprint. Deliberately scoped to its own panel. */
+.word-workbench .ww-visuals {
+  --ww-v-word: #305d96; --ww-v-meaning: #735090;
+  --ww-v-green: #245e4e; --ww-v-mint: #d5ece2;
+  --ww-v-border: var(--ww-border, var(--background-modifier-border, #d6dfda));
+  --ww-v-muted: var(--ww-muted, var(--text-muted, #626f69));
+  color: var(--ww-text, var(--text-normal, #213b32));
+  width: 100%; min-width: 0; max-width: 960px; margin: 0 auto;
+  line-height: 1.65; overflow-wrap: anywhere;
+}
+.theme-dark .word-workbench .ww-visuals {
+  --ww-v-word: #aacbf8; --ww-v-meaning: #d5b6ed;
+  --ww-v-green: #a2ddc4; --ww-v-mint: #23483d;
+}
+.word-workbench .ww-visuals h2 { font-size: 24px; margin: 0 0 8px; }
+.word-workbench .ww-visuals h3 { font-size: 18px; margin: 0 0 10px; }
+.word-workbench .ww-visuals h4 { font-size: 15px; margin: 12px 0 6px; }
+.word-workbench .ww-visuals p { margin: 6px 0 12px; }
+.word-workbench .ww-visuals .ww-visuals-intro,
+.word-workbench .ww-visuals .ww-visuals-note { color: var(--ww-v-muted); font-size: 13px; }
+.word-workbench .ww-visuals .ww-visuals-section { padding: 18px 0; border-top: 1px solid var(--ww-v-border); margin-top: 18px; }
+.word-workbench .ww-visuals .ww-visuals-stats { font-size: 15px; font-variant-numeric: tabular-nums; }
+.word-workbench .ww-visuals .ww-visuals-heat-scroll { max-width: 100%; overflow: auto; overscroll-behavior-inline: contain; }
+.word-workbench .ww-visuals .ww-visuals-heat-frame { display: flex; gap: 7px; margin-top: 12px; }
+.word-workbench .ww-visuals .ww-visuals-heat-scroll { min-width: 0; flex: 1; }
+.word-workbench .ww-visuals .ww-visuals-weekdays { flex: 0 0 15px; display: grid; grid-template-rows: repeat(7,10px); gap: 3px; padding-top: 24px; font-size: 9px; line-height: 10px; color: var(--ww-v-muted); }
+.word-workbench .ww-visuals .ww-visuals-months { display: grid; height: 20px; padding-left: 3px; width: max-content; font-size: 10px; color: var(--ww-v-muted); }
+.word-workbench .ww-visuals .ww-visuals-months span { white-space: nowrap; }
+.word-workbench .ww-visuals .ww-visuals-heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 10px); grid-auto-columns: 10px; gap: 3px; width: max-content; padding: 3px; }
+/* Small cells have equivalent 44px date-picker and roving keyboard access below. */
+.word-workbench .ww-visuals .ww-visuals-day { display: block; padding: 0; width: 10px; height: 10px; min-width: 10px; min-height: 10px; border: 1px solid #1b1f230f; border-radius: 2px; box-shadow: none; cursor: pointer; }
+.word-workbench .ww-visuals .ww-visuals-level-0 { background: #ebedf0; }
+.word-workbench .ww-visuals .ww-visuals-level-1 { background: #9be9a8; }
+.word-workbench .ww-visuals .ww-visuals-level-2 { background: #40c463; }
+.word-workbench .ww-visuals .ww-visuals-level-3 { background: #30a14e; }
+.word-workbench .ww-visuals .ww-visuals-level-4 { background: #216e39; }
+.theme-dark .word-workbench .ww-visuals .ww-visuals-day { border-color: #ffffff0d; }
+.theme-dark .word-workbench .ww-visuals .ww-visuals-level-0 { background: #161b22; }
+.theme-dark .word-workbench .ww-visuals .ww-visuals-level-1 { background: #0e4429; }
+.theme-dark .word-workbench .ww-visuals .ww-visuals-level-2 { background: #006d32; }
+.theme-dark .word-workbench .ww-visuals .ww-visuals-level-3 { background: #26a641; }
+.theme-dark .word-workbench .ww-visuals .ww-visuals-level-4 { background: #39d353; }
+.word-workbench .ww-visuals .ww-visuals-date-control { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ww-v-muted); margin: 6px 0; }
+.word-workbench .ww-visuals .ww-visuals-date-control input { min-height: 44px; width: 154px; max-width: 100%; background: transparent; color: inherit; border: 1px solid var(--ww-v-border); border-radius: 6px; padding: 6px 8px; box-sizing: border-box; }
+.theme-dark .word-workbench .ww-visuals .ww-visuals-date-control input { color-scheme: dark; }
+.word-workbench .ww-visuals .ww-visuals-legend { display: flex; gap: 8px 14px; flex-wrap: wrap; font-size: 12px; color: var(--ww-v-muted); }
+.word-workbench .ww-visuals .ww-visuals-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.word-workbench .ww-visuals .ww-visuals-legend i { display: inline-block; width: 10px; height: 10px; border: 1px solid #1b1f230f; border-radius: 2px; }
+.word-workbench .ww-visuals .ww-visuals-day-detail { min-height: 28px; font-size: 14px; }
+.word-workbench .ww-visuals .ww-visuals-empty { color: var(--ww-v-muted); border-left: 3px solid var(--ww-v-border); padding-left: 12px; }
+.word-workbench .ww-visuals .ww-visuals-node-detail { padding: 8px 0 16px; }
+.word-workbench .ww-visuals .ww-visuals-node-detail ul { padding-left: 22px; }
+.word-workbench .ww-visuals .ww-visuals-node-detail li { margin: 6px 0; font-size: 13px; }
+.word-workbench .ww-visuals .ww-visuals-word { color: var(--ww-v-word); }
+.word-workbench .ww-visuals .ww-visuals-meaning { color: var(--ww-v-meaning); }
+.word-workbench .ww-visuals .ww-visuals-source { color: var(--ww-v-muted); }
+.word-workbench .ww-visuals .ww-visuals-alternative summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+.word-workbench .ww-visuals .ww-visuals-node-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.word-workbench .ww-visuals .ww-visuals-node-list li { max-width: 100%; margin: 0; }
+.word-workbench .ww-visuals .ww-visuals-node-list button { max-width: 100%; min-width: 44px; min-height: 44px; padding: 8px 12px; white-space: normal; text-align: left; background: transparent; border: 1px solid var(--ww-v-border); box-shadow: none; }
+.word-workbench .ww-visuals .ww-visuals-node-list button[aria-pressed="true"] { background: var(--ww-v-mint); border-color: var(--ww-v-green); }
+.word-workbench .ww-visuals button:focus-visible { outline: 3px solid var(--ww-v-green); outline-offset: 2px; }
+.word-workbench .ww-visuals .ww-visuals-day[aria-pressed="true"] { outline: 1px solid var(--ww-v-word); outline-offset: 1px; }
+
+.word-workbench .ww-word-network {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  color: var(--text-normal, #444b56);
+  background: transparent;
+  border: 1px solid var(--background-modifier-border, #a3a9b633);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.word-workbench .ww-word-network .ww-word-network-canvas {
+  display: block;
+  width: 100%;
+  height: 400px;
+  background: transparent;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.word-workbench .ww-word-network .ww-word-network-canvas.is-dragging {
+  cursor: grabbing;
+}
+.word-workbench .ww-word-network .ww-word-network-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 5px;
+  border-bottom: 1px solid var(--background-modifier-border, #a3a9b633);
+}
+.word-workbench .ww-word-network .ww-word-network-toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  color: var(--text-normal, #444b56);
+  font-size: 16px;
+  background: var(--background-secondary, transparent);
+  border: 1px solid var(--background-modifier-border, #a3a9b644);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.word-workbench .ww-word-network .ww-word-network-edge {
+  stroke: var(--text-muted, #8b93a4);
+  stroke-width: 1;
+  opacity: 0.27;
+  pointer-events: none;
+}
+.word-workbench .ww-word-network .ww-word-network-edge.is-selected {
+  stroke: #668fd5;
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+.word-workbench .ww-word-network .ww-word-network-edge.is-muted { opacity: 0.08; }
+.word-workbench .ww-word-network .ww-word-network-node {
+  cursor: pointer;
+  outline: none;
+}
+.word-workbench .ww-word-network .ww-word-network-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.word-workbench .ww-word-network .ww-word-network-dot {
+  fill: #6999e8;
+  stroke: var(--background-primary, #fff);
+  stroke-width: 1.4;
+}
+.word-workbench .ww-word-network .is-source .ww-word-network-dot { fill: #939aaa; }
+.word-workbench .ww-word-network .ww-word-network-label {
+  fill: var(--text-normal, #586171);
+  font-family: var(--font-interface, sans-serif);
+  font-size: 11px;
+  font-weight: 400;
+  paint-order: stroke;
+  stroke: var(--background-primary, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.word-workbench .ww-word-network .ww-word-network-node.is-muted { opacity: 0.22; }
+.word-workbench .ww-word-network .ww-word-network-node.is-selected .ww-word-network-dot,
+.word-workbench .ww-word-network .ww-word-network-node:focus .ww-word-network-dot {
+  stroke: var(--text-normal, #455c82);
+  stroke-width: 2.5;
+}
+.word-workbench .ww-word-network .ww-word-network-node.is-selected .ww-word-network-label,
+.word-workbench .ww-word-network .ww-word-network-node:focus .ww-word-network-label { font-weight: 650; }
+.word-workbench .ww-word-network .ww-word-network-node:focus { opacity: 1; }
+.word-workbench .ww-word-network .ww-word-network-toolbar button:focus-visible {
+  outline: 2px solid var(--interactive-accent, #6999e8);
+  outline-offset: -3px;
+}
+.word-workbench .ww-word-network .ww-word-network-hint {
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--text-muted, #818998);
+  font-size: 11px;
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .word-workbench .ww-word-network .ww-word-network-canvas { height: 340px; }
+}

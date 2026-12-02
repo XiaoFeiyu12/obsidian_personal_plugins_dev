@@ -1,0 +1,9 @@
+{
+  "id": "word-workbench",
+  "name": "Word Workbench",
+  "version": "0.7.4",
+  "minAppVersion": "1.5.7",
+  "description": "English workbench: due recognition and spelling; saved-entry-first online lookup; native Claudian conversations; confirmed word deletion with journal conflict protection and immediate undo.",
+  "author": "小肥鱼 (AI-assisted local build)",
+  "isDesktopOnly": false
+}

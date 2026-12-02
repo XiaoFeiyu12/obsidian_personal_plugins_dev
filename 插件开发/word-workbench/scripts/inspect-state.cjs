@@ -1,0 +1,14 @@
+'use strict';
+const fs = require('fs');
+const d = JSON.parse(fs.readFileSync('D:/Study/.obsidian/plugins/word-workbench/data.json', 'utf8'));
+console.log('词条:', d.entries.length, '| 历史评分:', d.legacyEvents.length, '| 新事件:', d.events.length);
+const withSched = d.entries.filter(e => e.sources.some(s => (s.schedules || []).length));
+const withProdSched = d.entries.filter(e => (e.legacyProduction || []).some(s => (s.schedules || []).length));
+console.log('归档了认词SR排期的词条:', withSched.length);
+console.log('归档了默写SR排期的词条:', withProdSched.length);
+const withRec = d.entries.filter(e => e.progress.recognition).length;
+const withSpell = d.entries.filter(e => e.progress.spelling).length;
+console.log('当前已有认词进度:', withRec);
+console.log('当前已有默写进度:', withSpell);
+const sample = withSched[0];
+console.log('样例:', sample.word, JSON.stringify(sample.sources[0].schedules));

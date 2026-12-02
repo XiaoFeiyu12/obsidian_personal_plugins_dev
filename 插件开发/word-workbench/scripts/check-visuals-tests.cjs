@@ -1,0 +1,6 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),names=['cycle-core','cycle-scheduler','cycle-sync','sync-core','sync-adversarial','sync-host','materials','editing','expression-loop','expression-coach','rewrite-core','recitation-core','expression-sync','mixed-queue','group-session','day-scheduler','mixed-sync','online-dictionary','online-dictionary-host','learning-visuals','visuals-candidate'];
+const result=spawnSync(process.execPath,['--require',path.join(root,'tests/visuals-preload.cjs'),'--test','--test-reporter=tap',...names.map(n=>path.join(root,'tests',n+'.test.cjs'))],{encoding:'utf8',maxBuffer:16*1024*1024,env:{...process.env,TZ:'Asia/Shanghai'}});
+fs.writeFileSync(path.join(root,'output/learning-visuals/tests.tap'),result.stdout+result.stderr);const count=k=>Number((result.stdout.match(new RegExp('^# '+k+' (\\d+)','m'))||[])[1]||0);
+const report={at:new Date().toISOString(),installed:false,syntheticOnly:true,exactCandidate:true,tests:count('tests'),pass:count('pass'),fail:count('fail'),exitCode:result.status};fs.writeFileSync(path.join(root,'检查记录/learning-visuals-tests.json'),JSON.stringify(report,null,2)+'\n');console.log(report);if(result.status!==0){console.error(result.stdout+result.stderr);process.exitCode=1;}

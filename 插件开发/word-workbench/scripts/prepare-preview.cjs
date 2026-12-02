@@ -1,0 +1,10 @@
+'use strict';
+const fs = require('node:fs'), path = require('node:path');
+const root = path.resolve(__dirname, '..'), vault = path.resolve(root, '../..');
+const Core = require(path.join(root, 'src', 'core.js'));
+const { docs, logs: logDocs } = require('./legacy-fixtures.cjs')();
+const prepared = Core.prepareImport(docs, logDocs), state = Core.mergeImport(Core.freshState(), prepared);
+const json = JSON.stringify({ state, prepared }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+fs.writeFileSync(path.join(root, 'preview', 'library-snapshot.js'), '/* Read-only source snapshot, never writes real notes. */\nglobalThis.WordWorkbenchSnapshot = ' + json + ';\n');
+fs.writeFileSync(path.join(root, '检查记录', 'import-report.json'), JSON.stringify({ generatedAt: new Date().toISOString(), ...prepared.report, sourceWrites: 0 }, null, 2));
+console.log(JSON.stringify(prepared.report, null, 2));

@@ -1,0 +1,30 @@
+/* Semantic roles only: English, meaning, phonetic. Status/consent colors stay intact. */
+.word-workbench {
+  --ww-english-text: #305d96;
+  --ww-meaning-text: #735090;
+  --ww-phonetic-text: #627284;
+}
+.theme-dark .word-workbench {
+  --ww-english-text: #aacbf8;
+  --ww-meaning-text: #d5b6ed;
+  --ww-phonetic-text: #afbdcc;
+}
+.word-workbench.ww-vocabulary :is(.ww-word-content > h3, .ww-correct-word),
+.word-workbench.ww-vocabulary .ww-review[data-mode="recognition"] .ww-prompt,
+.word-workbench.ww-vocabulary .ww-answer-form input,
+.word-workbench.ww-secondary .ww-material-english,
+.word-workbench.ww-secondary .ww-recitation-original .ww-recitation-text,
+.word-workbench.ww-secondary .ww-reference > .ww-material-text:first-child,
+.word-workbench.ww-secondary .ww-expression-choice > span > .ww-material-text {
+  color: var(--ww-english-text);
+}
+.word-workbench.ww-vocabulary :is(.ww-senses, .ww-definition),
+.word-workbench.ww-vocabulary .ww-review[data-mode="spelling"] .ww-prompt,
+.word-workbench.ww-secondary .ww-material-chinese {
+  color: var(--ww-meaning-text);
+}
+.word-workbench.ww-vocabulary .ww-phonetic { color: var(--ww-phonetic-text); }
+.word-workbench[data-ww-screen="visuals"] :is(.ww-stats, .ww-learning-day) { display: none; }
+/* Long forms keep labels neutral, but entered bilingual content has clear roles. */
+.word-workbench.ww-secondary .ww-editor-grid .ww-field:first-child textarea { color: var(--ww-meaning-text); }
+.word-workbench.ww-secondary .ww-editor-grid .ww-field:nth-child(2) textarea { color: var(--ww-english-text); }

@@ -1,0 +1,102 @@
+.word-workbench .ww-word-network {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  color: var(--text-normal, #444b56);
+  background: transparent;
+  border: 1px solid var(--background-modifier-border, #a3a9b633);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.word-workbench .ww-word-network .ww-word-network-canvas {
+  display: block;
+  width: 100%;
+  height: 400px;
+  background: transparent;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.word-workbench .ww-word-network .ww-word-network-canvas.is-dragging {
+  cursor: grabbing;
+}
+.word-workbench .ww-word-network .ww-word-network-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 5px;
+  border-bottom: 1px solid var(--background-modifier-border, #a3a9b633);
+}
+.word-workbench .ww-word-network .ww-word-network-toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  color: var(--text-normal, #444b56);
+  font-size: 16px;
+  background: var(--background-secondary, transparent);
+  border: 1px solid var(--background-modifier-border, #a3a9b644);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.word-workbench .ww-word-network .ww-word-network-edge {
+  stroke: var(--text-muted, #8b93a4);
+  stroke-width: 1;
+  opacity: 0.27;
+  pointer-events: none;
+}
+.word-workbench .ww-word-network .ww-word-network-edge.is-selected {
+  stroke: #668fd5;
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+.word-workbench .ww-word-network .ww-word-network-edge.is-muted { opacity: 0.08; }
+.word-workbench .ww-word-network .ww-word-network-node {
+  cursor: pointer;
+  outline: none;
+}
+.word-workbench .ww-word-network .ww-word-network-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.word-workbench .ww-word-network .ww-word-network-dot {
+  fill: #6999e8;
+  stroke: var(--background-primary, #fff);
+  stroke-width: 1.4;
+}
+.word-workbench .ww-word-network .is-source .ww-word-network-dot { fill: #939aaa; }
+.word-workbench .ww-word-network .ww-word-network-label {
+  fill: var(--text-normal, #586171);
+  font-family: var(--font-interface, sans-serif);
+  font-size: 11px;
+  font-weight: 400;
+  paint-order: stroke;
+  stroke: var(--background-primary, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.word-workbench .ww-word-network .ww-word-network-node.is-muted { opacity: 0.22; }
+.word-workbench .ww-word-network .ww-word-network-node.is-selected .ww-word-network-dot,
+.word-workbench .ww-word-network .ww-word-network-node:focus .ww-word-network-dot {
+  stroke: var(--text-normal, #455c82);
+  stroke-width: 2.5;
+}
+.word-workbench .ww-word-network .ww-word-network-node.is-selected .ww-word-network-label,
+.word-workbench .ww-word-network .ww-word-network-node:focus .ww-word-network-label { font-weight: 650; }
+.word-workbench .ww-word-network .ww-word-network-node:focus { opacity: 1; }
+.word-workbench .ww-word-network .ww-word-network-toolbar button:focus-visible {
+  outline: 2px solid var(--interactive-accent, #6999e8);
+  outline-offset: -3px;
+}
+.word-workbench .ww-word-network .ww-word-network-hint {
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--text-muted, #818998);
+  font-size: 11px;
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .word-workbench .ww-word-network .ww-word-network-canvas { height: 340px; }
+}
